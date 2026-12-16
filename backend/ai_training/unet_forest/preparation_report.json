@@ -1,0 +1,556 @@
+{
+  "task": "single-image binary forest-cover segmentation",
+  "input_year": 2021,
+  "target": "ESA WorldCover 2021 class 10 (tree cover)",
+  "source_metadata": {
+    "2020": {
+      "sentinel": {
+        "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\sentinel2_rgbnir_2020_N11E076.tif",
+        "width": 12000,
+        "height": 12000,
+        "count": 4,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:4326",
+        "resolution_degrees": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "transform": [
+          8.333333333333333e-05,
+          0.0,
+          76.0,
+          0.0,
+          -8.333333333333333e-05,
+          12.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scales": [
+          0.0001,
+          0.0001,
+          0.0001,
+          0.0001
+        ],
+        "band_order": [
+          "B04 (Red)",
+          "B03 (Green)",
+          "B02 (Blue)",
+          "B08 (Infrared)"
+        ]
+      },
+      "worldcover": {
+        "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\worldcover_2020_N09E075.tif",
+        "width": 36000,
+        "height": 36000,
+        "count": 1,
+        "dtype": "uint8",
+        "crs": "EPSG:4326",
+        "resolution_degrees": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "nodata": 0.0,
+        "offset_from_worldcover_pixels": {
+          "column": 12000,
+          "row": 0
+        },
+        "aligned_window_origin": [
+          76.0,
+          12.0
+        ]
+      }
+    },
+    "2021": {
+      "sentinel": {
+        "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\sentinel2_rgbnir_2021_N11E076.tif",
+        "width": 12000,
+        "height": 12000,
+        "count": 4,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:4326",
+        "resolution_degrees": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "transform": [
+          8.333333333333333e-05,
+          0.0,
+          76.0,
+          0.0,
+          -8.333333333333333e-05,
+          12.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scales": [
+          0.0001,
+          0.0001,
+          0.0001,
+          0.0001
+        ],
+        "band_order": [
+          "B04 (Red)",
+          "B03 (Green)",
+          "B02 (Blue)",
+          "B08 (Infrared)"
+        ]
+      },
+      "worldcover": {
+        "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\worldcover_2021_N09E075.tif",
+        "width": 36000,
+        "height": 36000,
+        "count": 1,
+        "dtype": "uint8",
+        "crs": "EPSG:4326",
+        "resolution_degrees": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "nodata": 0.0,
+        "offset_from_worldcover_pixels": {
+          "column": 12000,
+          "row": 0
+        },
+        "aligned_window_origin": [
+          76.0,
+          12.0
+        ]
+      }
+    },
+    "cross_year_grid_identical": true
+  },
+  "preprocessing": {
+    "band_order": [
+      "B04 (Red)",
+      "B03 (Green)",
+      "B02 (Blue)",
+      "B08 (Infrared)"
+    ],
+    "stored_image_dtype": "uint16",
+    "stored_image_shape": "(4, 256, 256)",
+    "reflectance_scale": 0.0001,
+    "normalization_applied": false,
+    "mask": "WorldCover == 10 and valid pixel",
+    "valid_pixel_mask": "All four Sentinel-2 bands differ from nodata and WorldCover differs from nodata.",
+    "cloud_mask": "No cloud/QA mask source was available; cloud pixels are not independently excluded.",
+    "minimum_valid_fraction": 0.9,
+    "patch_size": 256,
+    "stride": 256,
+    "split": "Southeast quadrant validation: row >= half-height AND column >= half-width; all other quadrants train.",
+    "input_year_pairing": "Only 2021 Sentinel-2 is paired with 2021 WorldCover. 2020 rasters are metadata/alignment validated, not mixed with 2021 labels."
+  },
+  "summary": {
+    "patch_size": 256,
+    "minimum_valid_fraction": 0.9,
+    "patches": {
+      "train": 1632,
+      "val": 484
+    },
+    "forest_pixels": {
+      "train": 73102771,
+      "val": 21473140
+    },
+    "valid_pixels": {
+      "train": 106954580,
+      "val": 31719424
+    },
+    "invalid_pixels": {
+      "train": 172,
+      "val": 0
+    },
+    "skipped_low_valid_patches": {
+      "train": 0,
+      "val": 0
+    },
+    "dropped_edge_pixels": {
+      "rows": 224,
+      "columns": 224
+    },
+    "shards": {
+      "train": [
+        {
+          "file": "dataset\\train\\train_0000.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0001.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0002.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0003.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0004.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0005.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0006.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0007.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0008.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0009.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0010.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0011.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0012.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0013.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0014.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0015.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0016.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0017.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0018.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0019.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0020.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0021.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0022.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0023.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0024.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0025.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0026.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0027.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0028.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0029.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0030.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0031.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0032.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0033.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0034.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0035.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0036.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0037.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0038.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0039.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0040.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0041.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0042.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0043.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0044.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0045.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0046.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0047.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0048.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0049.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\train\\train_0050.npz",
+          "patches": 32
+        }
+      ],
+      "val": [
+        {
+          "file": "dataset\\val\\val_0000.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0001.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0002.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0003.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0004.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0005.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0006.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0007.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0008.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0009.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0010.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0011.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0012.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0013.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0014.npz",
+          "patches": 32
+        },
+        {
+          "file": "dataset\\val\\val_0015.npz",
+          "patches": 4
+        }
+      ]
+    }
+  },
+  "sample_checks": {
+    "passed": true,
+    "checks": [
+      "shard image arrays are uint16 with shape (N, 4, 256, 256)",
+      "forest and valid masks are uint8 with shape (N, 256, 256)",
+      "mask values are binary and are zero wherever valid_mask is zero",
+      "all four Sentinel-2 bands are retained in source order"
+    ],
+    "samples": {
+      "train": [
+        {
+          "file": "dataset\\train\\train_0000.npz",
+          "patch_count": 32,
+          "first_patch_id": "s2_2021_r00000_c00000",
+          "last_patch_id": "s2_2021_r00000_c07936",
+          "image_shape": [
+            32,
+            4,
+            256,
+            256
+          ],
+          "image_dtype": "uint16",
+          "mask_dtype": "uint8",
+          "valid_mask_dtype": "uint8",
+          "forest_pixels_in_sample_shard": 923043,
+          "valid_pixels_in_sample_shard": 2097152
+        },
+        {
+          "file": "dataset\\train\\train_0050.npz",
+          "patch_count": 32,
+          "first_patch_id": "s2_2021_r11264_c04096",
+          "last_patch_id": "s2_2021_r11520_c05888",
+          "image_shape": [
+            32,
+            4,
+            256,
+            256
+          ],
+          "image_dtype": "uint16",
+          "mask_dtype": "uint8",
+          "valid_mask_dtype": "uint8",
+          "forest_pixels_in_sample_shard": 1968493,
+          "valid_pixels_in_sample_shard": 2097152
+        }
+      ],
+      "val": [
+        {
+          "file": "dataset\\val\\val_0000.npz",
+          "patch_count": 32,
+          "first_patch_id": "s2_2021_r06144_c06144",
+          "last_patch_id": "s2_2021_r06400_c08448",
+          "image_shape": [
+            32,
+            4,
+            256,
+            256
+          ],
+          "image_dtype": "uint16",
+          "mask_dtype": "uint8",
+          "valid_mask_dtype": "uint8",
+          "forest_pixels_in_sample_shard": 1239580,
+          "valid_pixels_in_sample_shard": 2097152
+        },
+        {
+          "file": "dataset\\val\\val_0015.npz",
+          "patch_count": 4,
+          "first_patch_id": "s2_2021_r11520_c10752",
+          "last_patch_id": "s2_2021_r11520_c11520",
+          "image_shape": [
+            4,
+            4,
+            256,
+            256
+          ],
+          "image_dtype": "uint16",
+          "mask_dtype": "uint8",
+          "valid_mask_dtype": "uint8",
+          "forest_pixels_in_sample_shard": 29407,
+          "valid_pixels_in_sample_shard": 262144
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "The valid mask excludes nodata but not clouds because no cloud/QA mask was supplied.",
+    "The spatial validation split is from the same Sentinel-2 tile and is not an independent geographic test.",
+    "WorldCover is reference land-cover data, not field-verified ground truth."
+  ]
+}

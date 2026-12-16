@@ -1,0 +1,9 @@
+{
+  "tp": 216916,
+  "fp": 9853,
+  "fn": 8739,
+  "tn": 26636,
+  "valid_pixels": 262144,
+  "excluded_pixels": 0,
+  "total_pixels": 262144
+}

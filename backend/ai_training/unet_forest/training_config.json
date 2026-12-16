@@ -1,0 +1,35 @@
+{
+  "dataset_root": "dataset",
+  "normalization_file": "normalization.json",
+  "pretrained_weights": "weights/resnet34-b627a593.pth",
+  "checkpoint_directory": "runs/resnet34_unet_2021",
+  "input_channels": 4,
+  "band_order": [
+    "B04 (Red)",
+    "B03 (Green)",
+    "B02 (Blue)",
+    "B08 (Infrared)"
+  ],
+  "patch_size": 256,
+  "batch_size": 2,
+  "epochs": 50,
+  "early_stopping_patience": 8,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "bce_weight": 1.0,
+  "dice_weight": 1.0,
+  "threshold": 0.5,
+  "seed": 2021,
+  "deterministic": true,
+  "device": "cuda",
+  "num_workers": 0,
+  "mixed_precision": true,
+  "mixed_precision_dtype": "float16",
+  "reflectance_scale": 0.0001,
+  "nodata_value": 0,
+  "cloud_mask": {
+    "available": false,
+    "validity_semantics": "nodata-only",
+    "required_source": "A per-pixel SCL/QA-derived clear mask or cloud/valid-observation mask for the same 2021 annual composite, aligned to the Sentinel-2 grid."
+  }
+}

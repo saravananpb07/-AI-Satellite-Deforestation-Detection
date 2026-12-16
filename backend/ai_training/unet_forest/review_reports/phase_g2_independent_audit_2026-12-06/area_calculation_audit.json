@@ -1,0 +1,12 @@
+{
+  "projected_crs": "EPSG:32643",
+  "phase_g_pixel_area_m2": 83.7944,
+  "independent_shapely_pixel_area_m2": 83.7967,
+  "phase_g_loss_ha": 112.3013,
+  "independent_loss_ha": 112.3043,
+  "phase_g_gain_ha": 13.1054,
+  "independent_gain_ha": 13.1058,
+  "phase_g_net_ha": -99.1958,
+  "independent_net_ha": -99.1985,
+  "diff_loss_ha": 0.003031
+}

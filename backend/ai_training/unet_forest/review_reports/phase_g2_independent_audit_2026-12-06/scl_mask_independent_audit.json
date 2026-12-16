@@ -1,0 +1,25 @@
+{
+  "total_pixels": 262144,
+  "valid_2020": 259651,
+  "valid_2021": 260898,
+  "excluded_2020": 2493,
+  "excluded_2021": 1246,
+  "common_valid_intersection": 259486,
+  "valid_only_2020": 165,
+  "valid_only_2021": 1412,
+  "invalid_both": 1081,
+  "matches_phase_g_qmask_2020": true,
+  "matches_phase_g_qmask_2021": true,
+  "scl_2020_counts": {
+    "2": 2396,
+    "4": 238482,
+    "5": 21254,
+    "7": 12
+  },
+  "scl_2021_counts": {
+    "2": 1240,
+    "4": 240893,
+    "5": 20005,
+    "7": 6
+  }
+}

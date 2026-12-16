@@ -1,0 +1,44 @@
+{
+  "reference_file": "D:\\Deforestation\\backend\\ai_training\\source_data\\worldcover_2020_N09E075.tif",
+  "title": "ESA WorldCover product at 10m resolution for year 2020",
+  "product_version": "V1.0.0",
+  "crs": "EPSG:4326",
+  "resolution": [
+    8.333333333333333e-05,
+    8.333333333333333e-05
+  ],
+  "full_dimensions": [
+    36000,
+    36000
+  ],
+  "full_bounds_epsg4326": [
+    75.0,
+    9.0,
+    78.0,
+    12.0
+  ],
+  "aligned_bounds_epsg4326": [
+    76.47866666666667,
+    11.478666666666665,
+    76.52133333333333,
+    11.521333333333333
+  ],
+  "aligned_dimensions": [
+    512,
+    512
+  ],
+  "resampling": "nearest",
+  "nodata": 0,
+  "forest_classes_used": [
+    10
+  ],
+  "legend": "10  Tree cover\n    20  Shrubland\n    30  Grassland\n    40  Cropland\n    50  Built-up\n    60  Bare/sparse vegetation\n    70  Snow and ice\n    80  Permanent water bodies\n    90  Herbaceous wetland\n    95  Mangroves\n    100 Moss and lichen\n    ",
+  "window_class_distribution": {
+    "10": 225655,
+    "20": 5,
+    "30": 17599,
+    "40": 1410,
+    "50": 15143,
+    "60": 2332
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "checks": [
+    "shard image arrays are uint16 with shape (N, 4, 256, 256)",
+    "forest and valid masks are uint8 with shape (N, 256, 256)",
+    "mask values are binary and are zero wherever valid_mask is zero",
+    "all four Sentinel-2 bands are retained in source order"
+  ],
+  "samples": {
+    "train": [
+      {
+        "file": "dataset\\train\\train_0000.npz",
+        "patch_count": 32,
+        "first_patch_id": "s2_2021_r00000_c00000",
+        "last_patch_id": "s2_2021_r00000_c07936",
+        "image_shape": [
+          32,
+          4,
+          256,
+          256
+        ],
+        "image_dtype": "uint16",
+        "mask_dtype": "uint8",
+        "valid_mask_dtype": "uint8",
+        "forest_pixels_in_sample_shard": 923043,
+        "valid_pixels_in_sample_shard": 2097152
+      },
+      {
+        "file": "dataset\\train\\train_0050.npz",
+        "patch_count": 32,
+        "first_patch_id": "s2_2021_r11264_c04096",
+        "last_patch_id": "s2_2021_r11520_c05888",
+        "image_shape": [
+          32,
+          4,
+          256,
+          256
+        ],
+        "image_dtype": "uint16",
+        "mask_dtype": "uint8",
+        "valid_mask_dtype": "uint8",
+        "forest_pixels_in_sample_shard": 1968493,
+        "valid_pixels_in_sample_shard": 2097152
+      }
+    ],
+    "val": [
+      {
+        "file": "dataset\\val\\val_0000.npz",
+        "patch_count": 32,
+        "first_patch_id": "s2_2021_r06144_c06144",
+        "last_patch_id": "s2_2021_r06400_c08448",
+        "image_shape": [
+          32,
+          4,
+          256,
+          256
+        ],
+        "image_dtype": "uint16",
+        "mask_dtype": "uint8",
+        "valid_mask_dtype": "uint8",
+        "forest_pixels_in_sample_shard": 1239580,
+        "valid_pixels_in_sample_shard": 2097152
+      },
+      {
+        "file": "dataset\\val\\val_0015.npz",
+        "patch_count": 4,
+        "first_patch_id": "s2_2021_r11520_c10752",
+        "last_patch_id": "s2_2021_r11520_c11520",
+        "image_shape": [
+          4,
+          4,
+          256,
+          256
+        ],
+        "image_dtype": "uint16",
+        "mask_dtype": "uint8",
+        "valid_mask_dtype": "uint8",
+        "forest_pixels_in_sample_shard": 29407,
+        "valid_pixels_in_sample_shard": 262144
+      }
+    ]
+  }
+}

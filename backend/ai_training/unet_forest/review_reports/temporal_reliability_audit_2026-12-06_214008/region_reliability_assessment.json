@@ -1,0 +1,80 @@
+{
+  "evaluated_at_utc": "2026-12-06T16:10:10.383623+00:00",
+  "regions": [
+    {
+      "region_id": "LOSS-0526",
+      "centroid": {
+        "lat": 11.481787,
+        "lon": 76.501907
+      },
+      "area_ha": 1.6089,
+      "area_pixels": 192,
+      "provisional_classification": "HIGHER-CONFIDENCE CANDIDATE",
+      "mean_prob_drop": 0.4647,
+      "ndvi_shift": -0.0634,
+      "retention_at_04_pct": 58.9,
+      "retention_at_06_pct": 91.7,
+      "rationale": "Mean probability drop 0.465, NDVI shift -0.063, 58.9% retained at 0.4 and 91.7% retained at 0.6."
+    },
+    {
+      "region_id": "LOSS-0512",
+      "centroid": {
+        "lat": 11.484242,
+        "lon": 76.519392
+      },
+      "area_ha": 1.4915,
+      "area_pixels": 178,
+      "provisional_classification": "UNCERTAIN CHANGE",
+      "mean_prob_drop": 0.3014,
+      "ndvi_shift": -0.0042,
+      "retention_at_04_pct": 52.2,
+      "retention_at_06_pct": 74.2,
+      "rationale": "Mean probability drop 0.301, NDVI shift -0.004, 52.2% retained at 0.4 and 74.2% retained at 0.6."
+    },
+    {
+      "region_id": "LOSS-0520",
+      "centroid": {
+        "lat": 11.482544,
+        "lon": 76.49059
+      },
+      "area_ha": 1.4413,
+      "area_pixels": 172,
+      "provisional_classification": "UNCERTAIN CHANGE",
+      "mean_prob_drop": 0.2016,
+      "ndvi_shift": 0.0567,
+      "retention_at_04_pct": 25.6,
+      "retention_at_06_pct": 66.3,
+      "rationale": "Mean probability drop 0.202, NDVI shift +0.057, 25.6% retained at 0.4 and 66.3% retained at 0.6."
+    },
+    {
+      "region_id": "LOSS-0008",
+      "centroid": {
+        "lat": 11.52085,
+        "lon": 76.515349
+      },
+      "area_ha": 1.2402,
+      "area_pixels": 148,
+      "provisional_classification": "HIGHER-CONFIDENCE CANDIDATE",
+      "mean_prob_drop": 0.5683,
+      "ndvi_shift": -0.1823,
+      "retention_at_04_pct": 50.7,
+      "retention_at_06_pct": 100.0,
+      "rationale": "Mean probability drop 0.568, NDVI shift -0.182, 50.7% retained at 0.4 and 100.0% retained at 0.6."
+    },
+    {
+      "region_id": "LOSS-0097",
+      "centroid": {
+        "lat": 11.512939,
+        "lon": 76.502539
+      },
+      "area_ha": 1.2234,
+      "area_pixels": 146,
+      "provisional_classification": "UNCERTAIN CHANGE",
+      "mean_prob_drop": 0.3217,
+      "ndvi_shift": -0.0307,
+      "retention_at_04_pct": 49.3,
+      "retention_at_06_pct": 85.6,
+      "rationale": "Mean probability drop 0.322, NDVI shift -0.031, 49.3% retained at 0.4 and 85.6% retained at 0.6."
+    }
+  ]
+}

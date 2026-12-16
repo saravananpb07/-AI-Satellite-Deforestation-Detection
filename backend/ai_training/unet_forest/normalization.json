@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reflectance_scale": 0.0001,
+  "rgb": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "statistics_source": "ImageNet pretrained ResNet34 convention"
+  },
+  "nir": {
+    "mean": 0.27475208745992935,
+    "std": 0.046997919360242356,
+    "statistics_split": "train",
+    "valid_pixels": 106954580,
+    "statistics_source": "valid training pixels only, after reflectance scaling"
+  },
+  "invalid_pixel_policy": "Apply normalization to bands, then set all four normalized channels to zero wherever valid_mask is zero."
+}

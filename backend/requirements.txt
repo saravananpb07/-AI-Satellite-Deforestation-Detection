@@ -1,0 +1,13 @@
+-c ai_training/constraints_training.txt
+--extra-index-url https://download.pytorch.org/whl/cu128
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+pydantic
+pydantic-settings
+cryptography
+python-dotenv
+alembic
+ultralytics==8.4.225
+rasterio>=1.5,<1.6

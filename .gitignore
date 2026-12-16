@@ -1,0 +1,84 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Node.js
+node_modules/
+dist/
+.vite/
+coverage/
+
+# AI model weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+*.safetensors
+
+# Large satellite data
+*.tif
+*.tiff
+*.jp2
+
+# Databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Temporary files
+.DS_Store
+Thumbs.db
+~$*
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+
+# Private encryption keys
+backend/keys/private_key.pem
+**/private_key.pem
+*.key
+
+# Encryption keys - never upload
+backend/keys/
+**/keys/
+*.pem
+
+# AI training datasets
+*.npz
+backend/ai_training/**/dataset/
+backend/ai_training/**/dataset_v2_spatial_buffer_256px/
+
+# Training outputs and checkpoints
+backend/ai_training/**/runs/
+backend/runs/
+
+# Satellite source datasets
+backend/ai_training/source_data/
+
+# Encryption keys
+backend/keys/
+**/keys/
+*.pem
+
+
+# Generated encrypted evidence - keep local
+backend/data/evidence/

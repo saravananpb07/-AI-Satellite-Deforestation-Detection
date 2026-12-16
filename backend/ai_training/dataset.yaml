@@ -1,0 +1,5 @@
+path: C:\Users\SARAVANAN\Desktop\Deforestation\backend\ai_training\dataset
+train: images/train
+val: images/val
+names:
+  0: Forest

@@ -1,0 +1,25 @@
+{
+  "region_id": "LOSS-0008",
+  "original_pixels": 148,
+  "original_area_ha": 1.2402,
+  "valid_pixels_both_dates": 148,
+  "all_pixels_valid": true,
+  "mean_prob_2020": 0.9997,
+  "mean_prob_2021": 0.4193,
+  "prob_diff_2021_minus_2020": -0.5804,
+  "mean_ndvi_2020": 0.7837,
+  "mean_ndvi_2021": 0.4334,
+  "ndvi_diff_2021_minus_2020": -0.3503,
+  "forest_to_nonforest_px": 108,
+  "forest_to_nonforest_pct": 72.97,
+  "stable_forest_px": 40,
+  "scl_4_to_5_px": 43,
+  "scl_4_to_4_px": 105,
+  "loss_connected_components": 2,
+  "largest_contiguous_loss_px": 104,
+  "prob_ndvi_correlations_window": {
+    "2020_vs_2020": 0.7737,
+    "2021_vs_2021": 0.8176,
+    "2020_vs_2021": 0.6957
+  }
+}

@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    background-color: #020617;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-500 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-forest-600;
+  }
+}
+
+@layer components {
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+  
+  .sidebar-nav-item:hover {
+    @apply bg-dark-700 text-forest-400;
+  }
+  
+  .sidebar-nav-item.active {
+    @apply bg-forest-900 text-forest-400 border border-forest-800;
+  }
+  
+  .card {
+    @apply bg-dark-800 border border-dark-600 rounded-xl p-4;
+  }
+  
+  .card-header {
+    @apply flex items-center justify-between mb-4;
+  }
+  
+  .stat-card {
+    @apply bg-dark-800 border border-dark-600 rounded-xl p-4 hover:border-forest-700 transition-all duration-200;
+  }
+  
+  .badge-success {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-forest-900 text-forest-400 border border-forest-800;
+  }
+  
+  .badge-danger {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-900/30 text-red-400 border border-red-800;
+  }
+  
+  .badge-warning {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-yellow-900/30 text-yellow-400 border border-yellow-800;
+  }
+  
+  .badge-info {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-900/30 text-blue-400 border border-blue-800;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-forest-600 hover:bg-forest-500 text-white rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer border-0;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-dark-700 hover:bg-dark-600 text-dark-100 rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer border border-dark-500;
+  }
+  
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-red-700 hover:bg-red-600 text-white rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer border-0;
+  }
+  
+  .glow-green {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+  }
+  
+  .glow-red {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+  }
+  
+  .detection-box {
+    @apply absolute border-2 border-red-500 rounded;
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.3), inset 0 0 20px rgba(239, 68, 68, 0.1);
+  }
+  
+  .workflow-step {
+    @apply flex flex-col items-center text-center;
+  }
+  
+  .workflow-step.active .step-icon {
+    @apply bg-forest-600 border-forest-400;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+  }
+  
+  .workflow-step.complete .step-icon {
+    @apply bg-forest-700 border-forest-600;
+  }
+  
+  .workflow-step.pending .step-icon {
+    @apply bg-dark-700 border-dark-500;
+  }
+  
+  .step-icon {
+    @apply w-10 h-10 rounded-full border-2 flex items-center justify-center mb-1 transition-all duration-500;
+  }
+  
+  .pulse-dot {
+    @apply w-2 h-2 rounded-full;
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  
+  .timeline-item {
+    @apply relative pl-8 pb-6;
+  }
+  
+  .timeline-item::before {
+    content: '';
+    @apply absolute left-3 top-6 bottom-0 w-px bg-dark-600;
+  }
+  
+  .timeline-item:last-child::before {
+    display: none;
+  }
+  
+  .timeline-dot {
+    @apply absolute left-0 top-1 w-6 h-6 rounded-full flex items-center justify-center text-xs;
+  }
+
+  .leaflet-container {
+    background: #0f172a !important;
+  }
+  
+  .leaflet-tile {
+    filter: brightness(0.7) saturate(0.8);
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(rgba(34, 197, 94, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 197, 94, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  
+  .border-gradient {
+    border-image: linear-gradient(135deg, #16a34a, #0f172a) 1;
+  }
+}

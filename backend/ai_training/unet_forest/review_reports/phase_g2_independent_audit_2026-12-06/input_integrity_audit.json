@@ -1,0 +1,77 @@
+{
+  "audited_at_utc": "2026-12-06T16:32:17.177835+00:00",
+  "files": {
+    "2020": {
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2020_20200122_rgbnir_scl.tif",
+      "exists": true,
+      "sha256": "491d567aa237c19bde9863e1e9d10e27a73f112403dfe1c58fcf9f2a6f91c241",
+      "matches_phase_f_manifest": true,
+      "width": 512,
+      "height": 512,
+      "count": 5,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "crs": "EPSG:4326",
+      "transform": [
+        8.333333333332416e-05,
+        0.0,
+        76.47866666666667,
+        0.0,
+        -8.333333333333456e-05,
+        11.521333333333333
+      ],
+      "bounds": [
+        76.47866666666667,
+        11.478666666666665,
+        76.52133333333333,
+        11.521333333333333
+      ],
+      "res": [
+        8.333333333332416e-05,
+        8.333333333333456e-05
+      ]
+    },
+    "2021": {
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2021_20210202_rgbnir_scl.tif",
+      "exists": true,
+      "sha256": "d63a1e26c813155a18b19a49e4ea599df9ac600e6336e36fd094a86a6637f11e",
+      "matches_phase_f_manifest": true,
+      "width": 512,
+      "height": 512,
+      "count": 5,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "crs": "EPSG:4326",
+      "transform": [
+        8.333333333332416e-05,
+        0.0,
+        76.47866666666667,
+        0.0,
+        -8.333333333333456e-05,
+        11.521333333333333
+      ],
+      "bounds": [
+        76.47866666666667,
+        11.478666666666665,
+        76.52133333333333,
+        11.521333333333333
+      ],
+      "res": [
+        8.333333333332416e-05,
+        8.333333333333456e-05
+      ]
+    }
+  },
+  "identical_grid_2020_2021": true,
+  "matches_phase_g_hashes": true
+}

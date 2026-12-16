@@ -1,0 +1,28 @@
+{
+  "individual_date_2020": {
+    "valid_px": 259651,
+    "forest_px": 243530,
+    "forest_pct": 93.79
+  },
+  "individual_date_2021": {
+    "valid_px": 260898,
+    "forest_px": 232577,
+    "forest_pct": 89.14
+  },
+  "common_intersection": {
+    "common_valid_px": 259486,
+    "forest_2020_px": 243388,
+    "forest_2020_pct": 93.8,
+    "forest_2021_px": 231550,
+    "forest_2021_pct": 89.23,
+    "transition_matrix": {
+      "forest_to_forest": 229986,
+      "forest_to_nonforest": 13402,
+      "nonforest_to_forest": 1564,
+      "nonforest_to_nonforest": 14534
+    },
+    "net_loss_px": 11838,
+    "matches_phase_g_chg_raster": true,
+    "threshold_05_consistent": true
+  }
+}

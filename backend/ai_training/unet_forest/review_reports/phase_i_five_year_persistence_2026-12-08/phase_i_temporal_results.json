@@ -1,0 +1,145 @@
+{
+  "evaluated_at_utc": "2026-12-08T05:21:00.846553+00:00",
+  "device": "cuda:0",
+  "checkpoint": {
+    "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\runs\\resnet34_unet_2021_spatial_v2\\best.pt",
+    "sha256": "d83073cd351815d58b276d337ad5ea7ef4ad3b1f679910e89fdb694a17e60dac"
+  },
+  "normalization_sha256": "897448427448d1cd3c7cf8cdb384d436d00ca268fbf906e56b39cf1c5143305d",
+  "yearly_results": {
+    "2020": {
+      "input_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2020_20200122_rgbnir_scl.tif",
+      "input_sha256": "491d567aa237c19bde9863e1e9d10e27a73f112403dfe1c58fcf9f2a6f91c241",
+      "grid": "512x512",
+      "study_area_valid_px": 259651,
+      "study_area_forest_pct": 93.79,
+      "loss_0008": {
+        "total_px": 148,
+        "scl_valid_px": 148,
+        "scl_valid_pct": 100.0,
+        "scl_nodata_0_overlap_px": 0,
+        "scl_class_counts": {
+          "4": 148
+        },
+        "mean_forest_prob": 0.9997,
+        "forest_px": 148,
+        "nonforest_px": 0,
+        "nonforest_pct": 0.0,
+        "mean_ndvi": 0.7837
+      }
+    },
+    "2021": {
+      "input_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2021_20210202_rgbnir_scl.tif",
+      "input_sha256": "d63a1e26c813155a18b19a49e4ea599df9ac600e6336e36fd094a86a6637f11e",
+      "grid": "512x512",
+      "study_area_valid_px": 260898,
+      "study_area_forest_pct": 89.14,
+      "loss_0008": {
+        "total_px": 148,
+        "scl_valid_px": 148,
+        "scl_valid_pct": 100.0,
+        "scl_nodata_0_overlap_px": 0,
+        "scl_class_counts": {
+          "4": 105,
+          "5": 43
+        },
+        "mean_forest_prob": 0.4193,
+        "forest_px": 40,
+        "nonforest_px": 108,
+        "nonforest_pct": 72.97,
+        "mean_ndvi": 0.4334
+      }
+    },
+    "2022": {
+      "input_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_h_controlled_acquisition_2026-12-08\\s2_l2a_2022_20220106_rgbnir_scl.tif",
+      "input_sha256": "15fc207b7b91fec22fcfa0a3552d628f3b5ffa97851d38b8da168701252c0fb2",
+      "grid": "512x540",
+      "study_area_valid_px": 259637,
+      "study_area_forest_pct": 96.02,
+      "loss_0008": {
+        "total_px": 148,
+        "scl_valid_px": 148,
+        "scl_valid_pct": 100.0,
+        "scl_nodata_0_overlap_px": 0,
+        "scl_class_counts": {
+          "4": 148
+        },
+        "mean_forest_prob": 0.9492,
+        "forest_px": 148,
+        "nonforest_px": 0,
+        "nonforest_pct": 0.0,
+        "mean_ndvi": 0.5549
+      }
+    },
+    "2025": {
+      "input_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_h_controlled_acquisition_2026-12-08\\s2_l2a_2025_20250122_rgbnir_scl.tif",
+      "input_sha256": "7e68939cfbad0b51596d8dde2b99ae9ebcb8d5b10177fdff223ace0403002741",
+      "grid": "512x540",
+      "study_area_valid_px": 260603,
+      "study_area_forest_pct": 91.73,
+      "loss_0008": {
+        "total_px": 148,
+        "scl_valid_px": 148,
+        "scl_valid_pct": 100.0,
+        "scl_nodata_0_overlap_px": 0,
+        "scl_class_counts": {
+          "4": 148
+        },
+        "mean_forest_prob": 0.9971,
+        "forest_px": 148,
+        "nonforest_px": 0,
+        "nonforest_pct": 0.0,
+        "mean_ndvi": 0.7324
+      }
+    },
+    "2026": {
+      "input_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_h_controlled_acquisition_2026-12-08\\s2_l2a_2026_20260122_rgbnir_scl.tif",
+      "input_sha256": "76fda0cd55b14b4e0d8d14270b771a36d96f723cd9fade14c30627dda037e07a",
+      "grid": "512x540",
+      "study_area_valid_px": 256675,
+      "study_area_forest_pct": 92.4,
+      "loss_0008": {
+        "total_px": 148,
+        "scl_valid_px": 148,
+        "scl_valid_pct": 100.0,
+        "scl_nodata_0_overlap_px": 0,
+        "scl_class_counts": {
+          "4": 148
+        },
+        "mean_forest_prob": 0.9723,
+        "forest_px": 148,
+        "nonforest_px": 0,
+        "nonforest_pct": 0.0,
+        "mean_ndvi": 0.6257
+      }
+    }
+  },
+  "persistence_summary": {
+    "loss_0008_all5_valid_px": 148,
+    "persistent_nonforest_2021_to_2026_px": 0,
+    "persistent_nonforest_ha": 0.0,
+    "persistent_pct_of_148px": 0.0,
+    "recovered_after_2021_px": 108,
+    "year_to_year_nonforest_counts": {
+      "2020": 0,
+      "2021": 108,
+      "2022": 0,
+      "2025": 0,
+      "2026": 0
+    }
+  },
+  "outputs": {
+    "valid_obs_count_map": {
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_i_five_year_persistence_2026-12-08\\loss_0008_valid_obs_count_5yr.tif",
+      "sha256": "63b7316eb72b98d88e36eb1ba701d850fe13454094fd2e7ef98816f33fe1cdb9"
+    },
+    "persistent_loss_mask": {
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_i_five_year_persistence_2026-12-08\\loss_0008_persistent_loss_5yr.tif",
+      "sha256": "89f5f9335fb9a0e77409606617bfdda6afe9954571c2354ca19339e33fe264b1"
+    },
+    "rgb_strip_png": {
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_i_five_year_persistence_2026-12-08\\loss_0008_5yr_rgb_strip.png",
+      "sha256": "878f73f38982d5c8856da12158a022f011bd860699d799e2bee6e0ce13e8ceec"
+    }
+  }
+}

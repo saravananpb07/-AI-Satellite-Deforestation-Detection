@@ -1,0 +1,144 @@
+{
+  "thresholds_tested": [
+    0.4,
+    0.5,
+    0.6
+  ],
+  "top5_region_stability": [
+    {
+      "region_id": "LOSS-0526",
+      "area_pixels_05": 192,
+      "area_ha_05": 1.6089,
+      "mean_prob_2020": 0.8147,
+      "mean_prob_2021": 0.35,
+      "mean_prob_drop": 0.4647,
+      "max_prob_drop": 0.7631,
+      "ndvi_2020_mean": 0.6877,
+      "ndvi_2021_mean": 0.6243,
+      "ndvi_diff": -0.0634,
+      "thresholds": {
+        "0.4": {
+          "loss_pixels_within_region": 113,
+          "retention_pct": 58.9
+        },
+        "0.5": {
+          "loss_pixels_within_region": 192,
+          "retention_pct": 100.0
+        },
+        "0.6": {
+          "loss_pixels_within_region": 176,
+          "retention_pct": 91.7
+        }
+      },
+      "detected_across_all_thresholds": true
+    },
+    {
+      "region_id": "LOSS-0512",
+      "area_pixels_05": 178,
+      "area_ha_05": 1.4915,
+      "mean_prob_2020": 0.6829,
+      "mean_prob_2021": 0.3815,
+      "mean_prob_drop": 0.3014,
+      "max_prob_drop": 0.4508,
+      "ndvi_2020_mean": 0.6006,
+      "ndvi_2021_mean": 0.5964,
+      "ndvi_diff": -0.0042,
+      "thresholds": {
+        "0.4": {
+          "loss_pixels_within_region": 93,
+          "retention_pct": 52.2
+        },
+        "0.5": {
+          "loss_pixels_within_region": 178,
+          "retention_pct": 100.0
+        },
+        "0.6": {
+          "loss_pixels_within_region": 132,
+          "retention_pct": 74.2
+        }
+      },
+      "detected_across_all_thresholds": true
+    },
+    {
+      "region_id": "LOSS-0520",
+      "area_pixels_05": 172,
+      "area_ha_05": 1.4413,
+      "mean_prob_2020": 0.6292,
+      "mean_prob_2021": 0.4275,
+      "mean_prob_drop": 0.2016,
+      "max_prob_drop": 0.3201,
+      "ndvi_2020_mean": 0.7052,
+      "ndvi_2021_mean": 0.7619,
+      "ndvi_diff": 0.0567,
+      "thresholds": {
+        "0.4": {
+          "loss_pixels_within_region": 44,
+          "retention_pct": 25.6
+        },
+        "0.5": {
+          "loss_pixels_within_region": 172,
+          "retention_pct": 100.0
+        },
+        "0.6": {
+          "loss_pixels_within_region": 114,
+          "retention_pct": 66.3
+        }
+      },
+      "detected_across_all_thresholds": true
+    },
+    {
+      "region_id": "LOSS-0008",
+      "area_pixels_05": 148,
+      "area_ha_05": 1.2402,
+      "mean_prob_2020": 0.9533,
+      "mean_prob_2021": 0.385,
+      "mean_prob_drop": 0.5683,
+      "max_prob_drop": 0.7756,
+      "ndvi_2020_mean": 0.6668,
+      "ndvi_2021_mean": 0.4845,
+      "ndvi_diff": -0.1823,
+      "thresholds": {
+        "0.4": {
+          "loss_pixels_within_region": 75,
+          "retention_pct": 50.7
+        },
+        "0.5": {
+          "loss_pixels_within_region": 148,
+          "retention_pct": 100.0
+        },
+        "0.6": {
+          "loss_pixels_within_region": 148,
+          "retention_pct": 100.0
+        }
+      },
+      "detected_across_all_thresholds": true
+    },
+    {
+      "region_id": "LOSS-0097",
+      "area_pixels_05": 146,
+      "area_ha_05": 1.2234,
+      "mean_prob_2020": 0.6926,
+      "mean_prob_2021": 0.3708,
+      "mean_prob_drop": 0.3217,
+      "max_prob_drop": 0.5632,
+      "ndvi_2020_mean": 0.6546,
+      "ndvi_2021_mean": 0.6239,
+      "ndvi_diff": -0.0307,
+      "thresholds": {
+        "0.4": {
+          "loss_pixels_within_region": 72,
+          "retention_pct": 49.3
+        },
+        "0.5": {
+          "loss_pixels_within_region": 146,
+          "retention_pct": 100.0
+        },
+        "0.6": {
+          "loss_pixels_within_region": 125,
+          "retention_pct": 85.6
+        }
+      },
+      "detected_across_all_thresholds": true
+    }
+  ]
+}

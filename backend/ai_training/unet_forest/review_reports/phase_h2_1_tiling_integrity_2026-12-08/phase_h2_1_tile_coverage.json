@@ -1,0 +1,128 @@
+{
+  "grid": {
+    "height": 540,
+    "width": 512,
+    "total_pixels": 276480,
+    "tile_size": 256
+  },
+  "tiles": [
+    {
+      "name": "base_nw",
+      "group": "base",
+      "r0": 28,
+      "c0": 0,
+      "r1": 284,
+      "c1": 256,
+      "pixels": 65536
+    },
+    {
+      "name": "base_ne",
+      "group": "base",
+      "r0": 28,
+      "c0": 256,
+      "r1": 284,
+      "c1": 512,
+      "pixels": 65536
+    },
+    {
+      "name": "base_sw",
+      "group": "base",
+      "r0": 284,
+      "c0": 0,
+      "r1": 540,
+      "c1": 256,
+      "pixels": 65536
+    },
+    {
+      "name": "base_se",
+      "group": "base",
+      "r0": 284,
+      "c0": 256,
+      "r1": 540,
+      "c1": 512,
+      "pixels": 65536
+    },
+    {
+      "name": "north_w",
+      "group": "north",
+      "r0": 0,
+      "c0": 0,
+      "r1": 256,
+      "c1": 256,
+      "pixels": 65536
+    },
+    {
+      "name": "north_e",
+      "group": "north",
+      "r0": 0,
+      "c0": 256,
+      "r1": 256,
+      "c1": 512,
+      "pixels": 65536
+    }
+  ],
+  "uncovered_pixels": 0,
+  "covered_once_pixels": 159744,
+  "covered_twice_pixels": 116736,
+  "max_coverage_count": 2,
+  "pairwise_overlaps": [
+    {
+      "tile_a": "base_nw",
+      "tile_b": "north_w",
+      "rows": [
+        28,
+        256
+      ],
+      "cols": [
+        0,
+        256
+      ],
+      "overlap_pixels": 58368
+    },
+    {
+      "tile_a": "base_ne",
+      "tile_b": "north_e",
+      "rows": [
+        28,
+        256
+      ],
+      "cols": [
+        256,
+        512
+      ],
+      "overlap_pixels": 58368
+    }
+  ],
+  "loss_0008_in_540x512": {
+    "rows": [
+      28,
+      41
+    ],
+    "cols": [
+      431,
+      454
+    ],
+    "in_base_ne": {
+      "local_rows": [
+        0,
+        13
+      ],
+      "local_cols": [
+        175,
+        198
+      ],
+      "north_margin_px": 0
+    },
+    "in_north_e": {
+      "local_rows": [
+        28,
+        41
+      ],
+      "local_cols": [
+        175,
+        198
+      ],
+      "north_margin_px": 28
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "verified_at_utc": "2026-12-06T16:10:08.856190+00:00",
+  "crs": "EPSG:4326",
+  "projected_crs": "EPSG:32643",
+  "recalculated": {
+    "stable_forest_px": 219732,
+    "loss_px_from_chg": 7037,
+    "loss_px_from_loss_mask": 7037,
+    "gain_px_from_chg": 6864,
+    "stable_nonforest_px": 28511,
+    "invalid_px": 0,
+    "geojson_total_loss_px": 7037,
+    "geojson_total_loss_ha": 58.9722,
+    "recalc_loss_ha": 58.9661,
+    "recalc_gain_ha": 57.5165,
+    "pixel_area_m2": 83.7944,
+    "matches_reported_loss_px": true,
+    "matches_reported_gain_px": true,
+    "matches_geojson_total_px": true
+  },
+  "top5_georef_checks": [
+    {
+      "region_id": "LOSS-0526",
+      "area_pixels": 192,
+      "bbox_contains_at_least_region_px": true,
+      "georef_coords_match_transform": true
+    },
+    {
+      "region_id": "LOSS-0512",
+      "area_pixels": 178,
+      "bbox_contains_at_least_region_px": true,
+      "georef_coords_match_transform": true
+    },
+    {
+      "region_id": "LOSS-0520",
+      "area_pixels": 172,
+      "bbox_contains_at_least_region_px": true,
+      "georef_coords_match_transform": true
+    },
+    {
+      "region_id": "LOSS-0008",
+      "area_pixels": 148,
+      "bbox_contains_at_least_region_px": true,
+      "georef_coords_match_transform": true
+    },
+    {
+      "region_id": "LOSS-0097",
+      "area_pixels": 146,
+      "bbox_contains_at_least_region_px": true,
+      "georef_coords_match_transform": true
+    }
+  ]
+}

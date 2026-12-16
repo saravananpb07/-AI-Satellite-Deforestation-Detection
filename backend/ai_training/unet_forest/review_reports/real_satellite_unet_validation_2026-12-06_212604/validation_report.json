@@ -1,0 +1,73 @@
+{
+  "validated_at_utc": "2026-12-06T15:56:07.615819+00:00",
+  "model_checkpoint": {
+    "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\runs\\resnet34_unet_2021_spatial_v2\\best.pt",
+    "epoch_completed": 30,
+    "best_iou": 0.8214414178536886
+  },
+  "input_image": {
+    "source_file": "D:\\Deforestation\\backend\\ai_training\\source_data\\sentinel2_rgbnir_2020_N11E076.tif",
+    "title": "ESA WorldCover Sentinel-2 median L2A (RGBNIR) composite at 10m resolution for year 2020",
+    "bands_tag": "Band 1: B04 (Red), Band 2: B03 (Green), Band 3: B02 (Blue), Band 4: B08 (Infrared)",
+    "crs": "EPSG:4326",
+    "resolution": [
+      8.333333333333333e-05,
+      8.333333333333333e-05
+    ],
+    "nodata": 0.0,
+    "scales": [
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ],
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "window": {
+      "col_off": 5744,
+      "row_off": 5744,
+      "width": 512,
+      "height": 512
+    },
+    "window_bounds_epsg4326": [
+      76.47866666666667,
+      11.478666666666667,
+      76.52133333333333,
+      11.521333333333333
+    ]
+  },
+  "preprocessing_verification": {
+    "preprocess_satellite_image_valid": true,
+    "preprocess_satellite_image_normalised": true,
+    "dimensions": [
+      512,
+      512,
+      4
+    ],
+    "normalization_file": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\normalization.json",
+    "reflectance_scale_verified": 0.0001,
+    "radiometric_offset_verified": 0.0
+  },
+  "inference_metrics": {
+    "device": "cuda:0",
+    "threshold": 0.5,
+    "valid_pixels": 262144,
+    "total_pixels": 262144,
+    "forest_pixels": 226769,
+    "non_forest_pixels": 35375,
+    "forest_cover_ratio_percent": 86.51,
+    "mean_probability_valid": 0.8416,
+    "inference_time_ms": 787.31,
+    "note": "Static single-date tree-cover segmentation only; does not represent deforestation change detection."
+  },
+  "outputs": {
+    "sample_geotiff": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\real_satellite_unet_validation_2026-12-06_212604\\sample_2020_rgbnir_512x512.tif",
+    "rgb_preview": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\real_satellite_unet_validation_2026-12-06_212604\\sample_2020_rgb_preview.png",
+    "mask_geotiff": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\real_satellite_unet_validation_2026-12-06_212604\\forest_cover_mask_512x512.tif",
+    "mask_png": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\real_satellite_unet_validation_2026-12-06_212604\\forest_cover_mask_512x512.png"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-12-06T15:52:54.724781+00:00",
+  "checkpoint": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\runs\\resnet34_unet_2021_spatial_v2\\best.pt",
+  "epoch_completed": 30,
+  "dataset_version": "dataset_v2_spatial_buffer_256px",
+  "split": "val",
+  "patches": 484,
+  "threshold": 0.5,
+  "normalization_file": "normalization.json",
+  "mixed_precision": true,
+  "mixed_precision_dtype": "float16",
+  "metrics": {
+    "tp": 19991382,
+    "fp": 2863814,
+    "fn": 1481758,
+    "tn": 7382470,
+    "precision": 0.8746974648565692,
+    "recall": 0.9309948149176134,
+    "iou": 0.8214414178536886,
+    "dice": 0.9019685286630205
+  }
+}
