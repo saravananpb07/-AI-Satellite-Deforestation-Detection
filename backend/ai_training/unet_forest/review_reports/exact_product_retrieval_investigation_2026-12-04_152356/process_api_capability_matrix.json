@@ -1,0 +1,114 @@
+{
+  "assessment_date": "2026-12-04",
+  "scope": "Documentation review and OData Nodes metadata inspection only; no raster content downloaded",
+  "comparison": [
+    {
+      "capability": "Select exact OData product UUID",
+      "Copernicus Data Space OData": "SUPPORTED for product metadata/content lookup and UUID-specific product resource",
+      "Sentinel Hub Process API": "NOT DOCUMENTED; uses collection selection and request filters, not OData UUID pinning"
+    },
+    {
+      "capability": "Retrieve selected SAFE deterministically",
+      "Copernicus Data Space OData": "SUPPORTED via product UUID; archive retrieval is a product download and requires authorization",
+      "Sentinel Hub Process API": "Returns requested processed output; source product identity is not guaranteed in the response"
+    },
+    {
+      "capability": "Metadata-only inventory of SAFE assets",
+      "Copernicus Data Space OData": "SUPPORTED via Nodes hierarchy",
+      "Sentinel Hub Process API": "NOT AN ASSET-BROWSING INTERFACE"
+    },
+    {
+      "capability": "Four required reflectance bands",
+      "Copernicus Data Space OData": "VERIFIED in representative SAFE listings: B04/B03/B02/B08 JP2 files in R10m",
+      "Sentinel Hub Process API": "SUPPORTED as requested bands, but exact-product provenance is not pinned"
+    },
+    {
+      "capability": "Matching SCL",
+      "Copernicus Data Space OData": "VERIFIED in representative SAFE listings: SCL_20m.jp2 in the same product granule",
+      "Sentinel Hub Process API": "SCL layer supported for collection requests, but exact OData product version is not guaranteed"
+    },
+    {
+      "capability": "Matching cloud probability",
+      "Copernicus Data Space OData": "VERIFIED in representative SAFE listings: MSK_CLDPRB_20m.jp2 and MSK_CLDPRB_60m.jp2 in the same product granule",
+      "Sentinel Hub Process API": "CLD/CLP/CLM service layers may be available; exact association to a given OData UUID is not established"
+    },
+    {
+      "capability": "Exact-product AOI pixel statistics",
+      "Copernicus Data Space OData": "Requires processing the exact product assets locally; not computed in this metadata-only assessment",
+      "Sentinel Hub Process API": "NOT VERIFIED for exact product; time-filtered responses do not report the source product UUID"
+    },
+    {
+      "capability": "Guaranteed common 10 m output grid",
+      "Copernicus Data Space OData": "Native band paths establish nominal resolution only; CRS/transform alignment must be checked from raster metadata",
+      "Sentinel Hub Process API": "Can request an output grid/resolution, but selection remains time/mosaic based"
+    },
+    {
+      "capability": "Cloud/shadow masking",
+      "Copernicus Data Space OData": "Feasible from same-product SCL, optionally same-product cloud probability; mask policy and validation are still required",
+      "Sentinel Hub Process API": "Evalscript can apply masks to selected service data, but cannot make the selection exact-product reproducible"
+    }
+  ],
+  "sample_products": [
+    {
+      "region": "Bastar",
+      "product_id": "bb18b403-2035-4a26-b56d-0f99661c33a3",
+      "product_name": "S2B_MSIL2A_20210224T045759_N0500_R119_T44QNG_20230603T034756.SAFE",
+      "tile": "44QNG",
+      "footprint_wgs84_bbox": {
+        "west": 80.999809,
+        "south": 18.901209,
+        "east": 82.04872,
+        "north": 19.896428
+      },
+      "footprint_wgs84_lon_lat_vertices": [
+        [80.99980892962509, 19.896427129850146],
+        [80.99981008454793, 18.904132687386056],
+        [82.0423820628489, 18.90120884301479],
+        [82.04871963465908, 19.893337529015856],
+        [80.99980892962509, 19.896427129850146]
+      ],
+      "footprint_scope": "One MGRS tile product; full-AOI coverage is established only by the prior six-tile footprint union"
+    },
+    {
+      "region": "Eastern Arunachal",
+      "product_id": "5a0f7f01-f956-429d-b83a-c78774cf22f1",
+      "product_name": "S2A_MSIL2A_20210101T043151_N0500_R133_T46RCQ_20230224T084621.SAFE",
+      "tile": "46RCQ",
+      "footprint_wgs84_bbox": {
+        "west": 90.982494,
+        "south": 26.117197,
+        "east": 92.097742,
+        "north": 27.119522
+      },
+      "footprint_wgs84_lon_lat_vertices": [
+        [90.98249434480273, 27.107979523970712],
+        [90.99981364848483, 26.117197498081712],
+        [92.09774100869663, 26.128253422234895],
+        [92.08992336364334, 27.11952122632138],
+        [90.98249434480273, 27.107979523970712]
+      ],
+      "footprint_scope": "One MGRS tile product; full-AOI coverage is established only by the prior nine-tile footprint union"
+    }
+  ],
+  "other_copernicus_interfaces": {
+    "odata": "UUID-specific product metadata and Nodes inventory verified; documented product archive route is UUID-addressed",
+    "cdse_stac": "Official discovery alternative; exact UUID-to-download flow was not independently tested in this assessment",
+    "cdse_s3": "Potential exact-object route; credentials and entitlements not tested or configured"
+  },
+  "existing_2021_catalogue_context": {
+    "Bastar": {
+      "acquisition_orbit_groups": 73,
+      "complete_expected_tile_groups": 73,
+      "complete_groups_all_tile_cloud_metadata_le_20_percent": 20,
+      "expected_tiles_per_group": 6
+    },
+    "Eastern Arunachal": {
+      "acquisition_orbit_groups": 146,
+      "complete_expected_tile_groups": 73,
+      "complete_groups_all_tile_cloud_metadata_le_20_percent": 5,
+      "expected_tiles_per_group": 9
+    },
+    "qualification": "Catalogue cloud percentages are tile-level metadata, not AOI-level or pixel-level clear coverage"
+  },
+  "decision": "Use OData UUID-specific SAFE assets for exact-product QA. Do not describe Process API time-filtered outputs as exact-product results."
+}

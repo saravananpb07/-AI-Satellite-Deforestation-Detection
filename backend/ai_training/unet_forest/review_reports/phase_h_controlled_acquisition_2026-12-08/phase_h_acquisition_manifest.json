@@ -1,0 +1,295 @@
+{
+  "acquired_at_utc": "2026-12-08T05:16:14.475553+00:00",
+  "aoi_bbox_epsg4326": [
+    76.47866666666667,
+    11.478666666666665,
+    76.52133333333333,
+    11.523666666666667
+  ],
+  "grid": {
+    "width": 512,
+    "height": 540,
+    "bands": [
+      "B04",
+      "B03",
+      "B02",
+      "B08",
+      "SCL"
+    ]
+  },
+  "budget": {
+    "http_requests_used": 7,
+    "http_requests_remaining": 31,
+    "bytes_downloaded": 4771636,
+    "bytes_remaining": 44642449,
+    "scenes_acquired": 3,
+    "scenes_remaining": 5,
+    "free_gb_on_d": 206.93
+  },
+  "catalogue_summary": {
+    "2022": {
+      "count": 5,
+      "candidates": [
+        {
+          "id": "a80e60ab-f714-4f06-aee2-e317916db9ff",
+          "name": "S2B_MSIL2A_20220106T052209_N0510_R062_T43PFN_20240424T163823.SAFE",
+          "acquisition_date": "2022-01-06T05:22:09.024000Z",
+          "cloud_cover": 1.053947
+        },
+        {
+          "id": "524d73ad-e2cd-41cc-8924-d07a0551e0d0",
+          "name": "S2A_MSIL2A_20220111T052201_N0510_R062_T43PFN_20240427T175417.SAFE",
+          "acquisition_date": "2022-01-11T05:22:01.000000Z",
+          "cloud_cover": 8.008417
+        },
+        {
+          "id": "e2e69263-d63f-452f-937c-076610f748b8",
+          "name": "S2B_MSIL2A_20220116T052149_N0510_R062_T43PFN_20240501T055340.SAFE",
+          "acquisition_date": "2022-01-16T05:21:49.024000Z",
+          "cloud_cover": 12.721957
+        },
+        {
+          "id": "413de66b-a7f4-4e0d-a15d-a198efc7f010",
+          "name": "S2A_MSIL2A_20220118T051141_N0510_R019_T43PFN_20240502T064436.SAFE",
+          "acquisition_date": "2022-01-18T05:11:41.024000Z",
+          "cloud_cover": 12.885244
+        },
+        {
+          "id": "93e03ee3-83ee-4384-81bd-330d31b98822",
+          "name": "S2A_MSIL2A_20220121T052121_N0510_R062_T43PFN_20240504T011758.SAFE",
+          "acquisition_date": "2022-01-21T05:21:21.000000Z",
+          "cloud_cover": 4.502436
+        }
+      ]
+    },
+    "2025": {
+      "count": 5,
+      "candidates": [
+        {
+          "id": "822f9036-ef9d-4fbd-b1f4-5b6f59f323ed",
+          "name": "S2A_MSIL2A_20250102T051221_N0511_R019_T43PFN_20250102T080951.SAFE",
+          "acquisition_date": "2025-01-02T05:12:21.024000Z",
+          "cloud_cover": 7.478401
+        },
+        {
+          "id": "b3d154f6-a4e4-48f3-96c1-c51c2ae197a4",
+          "name": "S2A_MSIL2A_20250105T052221_N0511_R062_T43PFN_20250107T095049.SAFE",
+          "acquisition_date": "2025-01-05T05:22:21.024000Z",
+          "cloud_cover": 0.077033
+        },
+        {
+          "id": "f500c762-b624-43f7-b19f-a8f7f76897a2",
+          "name": "S2B_MSIL2A_20250107T051119_N0511_R019_T43PFN_20250107T080132.SAFE",
+          "acquisition_date": "2025-01-07T05:11:19.024000Z",
+          "cloud_cover": 5.105408
+        },
+        {
+          "id": "a5b24678-bf4b-4036-ac72-afcc7359b123",
+          "name": "S2B_MSIL2A_20250110T052109_N0511_R062_T43PFN_20250110T074832.SAFE",
+          "acquisition_date": "2025-01-10T05:21:09.024000Z",
+          "cloud_cover": 4.154562
+        },
+        {
+          "id": "690330b5-511e-48bb-92ef-f546e1804636",
+          "name": "S2C_MSIL2A_20250122T051151_N0511_R019_T43PFN_20250122T084110.SAFE",
+          "acquisition_date": "2025-01-22T05:11:51.025000Z",
+          "cloud_cover": 0.0
+        }
+      ]
+    },
+    "2026": {
+      "count": 5,
+      "candidates": [
+        {
+          "id": "28bb332c-e027-4fa7-8ce5-9aab61836d36",
+          "name": "S2B_MSIL2A_20260105T052119_N0511_R062_T43PFN_20260105T074657.SAFE",
+          "acquisition_date": "2026-01-05T05:21:19.024000Z",
+          "cloud_cover": 9.293551
+        },
+        {
+          "id": "59accd1b-786f-402d-9853-00337919ec7c",
+          "name": "S2C_MSIL2A_20260110T052211_N0511_R062_T43PFN_20260110T082921.SAFE",
+          "acquisition_date": "2026-01-10T05:22:11.025000Z",
+          "cloud_cover": 13.111556
+        },
+        {
+          "id": "4450dfeb-16e8-4220-bb17-c3ee3f43146f",
+          "name": "S2B_MSIL2A_20260115T052049_N0511_R062_T43PFN_20260115T090435.SAFE",
+          "acquisition_date": "2026-01-15T05:20:49.024000Z",
+          "cloud_cover": 1.641501
+        },
+        {
+          "id": "2637b229-a7c2-4b97-b08d-df2d966db9ff",
+          "name": "S2C_MSIL2A_20260120T052131_N0511_R062_T43PFN_20260120T083615.SAFE",
+          "acquisition_date": "2026-01-20T05:21:31.025000Z",
+          "cloud_cover": 7.220294
+        },
+        {
+          "id": "37dec314-4194-4ce7-a59a-a39a113e81cf",
+          "name": "S2B_MSIL2A_20260122T051019_N0511_R019_T43PFN_20260122T084749.SAFE",
+          "acquisition_date": "2026-01-22T05:10:19.024000Z",
+          "cloud_cover": 0.82261
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "2022": {
+      "status": "validated",
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_h_controlled_acquisition_2026-12-08\\s2_l2a_2022_20220106_rgbnir_scl.tif",
+      "product_id": "a80e60ab-f714-4f06-aee2-e317916db9ff",
+      "product_name": "S2B_MSIL2A_20220106T052209_N0510_R062_T43PFN_20240424T163823.SAFE",
+      "acquisition_date": "2022-01-06T05:22:09.024000Z",
+      "catalogue_cloud_cover": 1.053947,
+      "bytes": 1582968,
+      "sha256": "15fc207b7b91fec22fcfa0a3552d628f3b5ffa97851d38b8da168701252c0fb2",
+      "crs": "EPSG:4326",
+      "width": 512,
+      "height": 540,
+      "count": 5,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "bounds": [
+        76.47866666666667,
+        11.478666666666665,
+        76.52133333333333,
+        11.523666666666667
+      ],
+      "res": [
+        8.333333333332416e-05,
+        8.333333333333649e-05
+      ],
+      "scl_distribution": {
+        "2": 2479,
+        "4": 257903,
+        "5": 16064,
+        "7": 34
+      },
+      "strict_clear_pixels": 273967,
+      "strict_clear_pct": 99.09,
+      "cloud_shadow_pixels": 0
+    },
+    "2025": {
+      "status": "validated",
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_h_controlled_acquisition_2026-12-08\\s2_l2a_2025_20250122_rgbnir_scl.tif",
+      "product_id": "690330b5-511e-48bb-92ef-f546e1804636",
+      "product_name": "S2C_MSIL2A_20250122T051151_N0511_R019_T43PFN_20250122T084110.SAFE",
+      "acquisition_date": "2025-01-22T05:11:51.025000Z",
+      "catalogue_cloud_cover": 0.0,
+      "bytes": 1601723,
+      "sha256": "7e68939cfbad0b51596d8dde2b99ae9ebcb8d5b10177fdff223ace0403002741",
+      "crs": "EPSG:4326",
+      "width": 512,
+      "height": 540,
+      "count": 5,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "bounds": [
+        76.47866666666667,
+        11.478666666666665,
+        76.52133333333333,
+        11.523666666666667
+      ],
+      "res": [
+        8.333333333332416e-05,
+        8.333333333333649e-05
+      ],
+      "scl_distribution": {
+        "2": 1541,
+        "4": 255216,
+        "5": 19723
+      },
+      "strict_clear_pixels": 274939,
+      "strict_clear_pct": 99.44,
+      "cloud_shadow_pixels": 0
+    },
+    "2026": {
+      "status": "validated",
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_h_controlled_acquisition_2026-12-08\\s2_l2a_2026_20260122_rgbnir_scl.tif",
+      "product_id": "37dec314-4194-4ce7-a59a-a39a113e81cf",
+      "product_name": "S2B_MSIL2A_20260122T051019_N0511_R019_T43PFN_20260122T084749.SAFE",
+      "acquisition_date": "2026-01-22T05:10:19.024000Z",
+      "catalogue_cloud_cover": 0.82261,
+      "bytes": 1586945,
+      "sha256": "76fda0cd55b14b4e0d8d14270b771a36d96f723cd9fade14c30627dda037e07a",
+      "crs": "EPSG:4326",
+      "width": 512,
+      "height": 540,
+      "count": 5,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "bounds": [
+        76.47866666666667,
+        11.478666666666665,
+        76.52133333333333,
+        11.523666666666667
+      ],
+      "res": [
+        8.333333333332416e-05,
+        8.333333333333649e-05
+      ],
+      "scl_distribution": {
+        "0": 4320,
+        "2": 2254,
+        "4": 246629,
+        "5": 23255,
+        "7": 22
+      },
+      "strict_clear_pixels": 269884,
+      "strict_clear_pct": 97.61,
+      "cloud_shadow_pixels": 0
+    }
+  },
+  "request_log": [
+    {
+      "seq": 1,
+      "kind": "auth",
+      "status": 200
+    },
+    {
+      "seq": 2,
+      "kind": "catalogue_2022",
+      "status": 200
+    },
+    {
+      "seq": 3,
+      "kind": "catalogue_2025",
+      "status": 200
+    },
+    {
+      "seq": 4,
+      "kind": "catalogue_2026",
+      "status": 200
+    },
+    {
+      "seq": 5,
+      "kind": "download_2022",
+      "status": 200
+    },
+    {
+      "seq": 6,
+      "kind": "download_2025",
+      "status": 200
+    },
+    {
+      "seq": 7,
+      "kind": "download_2026",
+      "status": 200
+    }
+  ]
+}

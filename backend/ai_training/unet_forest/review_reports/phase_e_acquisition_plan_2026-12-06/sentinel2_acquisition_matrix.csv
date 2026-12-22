@@ -1,0 +1,6 @@
+target_year,preferred_date_window,required_bands,cloud_threshold_pct,expected_observation_count,availability_status,verification_status
+2020,2020-01-01 to 2020-03-31 (dry season),"B02, B03, B04, B08, SCL",15.0,1-2,UNVERIFIED (offline),Pending user approval
+2021,2021-01-01 to 2021-03-31 (dry season),"B02, B03, B04, B08, SCL",15.0,1-2,UNVERIFIED (offline),Pending user approval
+2022,2022-01-01 to 2022-03-31 (dry season),"B02, B03, B04, B08, SCL",15.0,1-2,UNVERIFIED (offline),Pending user approval
+2025,2025-01-01 to 2025-03-31 (dry season),"B02, B03, B04, B08, SCL",15.0,1-2,UNVERIFIED (offline),Pending user approval
+2026,2026-01-01 to 2026-03-31 (dry season, if available),"B02, B03, B04, B08, SCL",15.0,1-2,UNVERIFIED (offline),Pending user approval

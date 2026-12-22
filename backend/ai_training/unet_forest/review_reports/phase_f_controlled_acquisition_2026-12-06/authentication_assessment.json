@@ -1,0 +1,9 @@
+{
+  "COPERNICUS_CLIENT_ID_present": true,
+  "COPERNICUS_CLIENT_SECRET_present": true,
+  "token_url": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
+  "authenticated": true,
+  "http_status": 200,
+  "expires_in": 1800,
+  "token_type": "Bearer"
+}

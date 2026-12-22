@@ -1,0 +1,29 @@
+{
+  "recommended_buffer_m": 250,
+  "justification": "LOSS-0008 touches the northern boundary (0.0 m margin). Adding 28 pixel rows north (~256 m) provides full surrounding forest context while staying snapped to the exact 1/12000 deg Phase F/G grid (zero resampling on overlapping 512x512 rows).",
+  "crs": "EPSG:4326",
+  "bbox": [
+    76.478666666667,
+    11.478666666667,
+    76.521333333333,
+    11.523666666667
+  ],
+  "width": 512,
+  "height": 540,
+  "resolution_deg": 8.333333333332416e-05,
+  "affine_transform": [
+    8.333333333332416e-05,
+    0.0,
+    76.478666666667,
+    0.0,
+    -8.333333333332416e-05,
+    11.523666666667
+  ],
+  "bands": [
+    "B04",
+    "B03",
+    "B02",
+    "B08",
+    "SCL"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "2020": {
+    "count": 5,
+    "candidates": [
+      {
+        "id": "0221a211-cd01-4d13-92e5-c88c44bd7d8e",
+        "name": "S2B_MSIL2A_20200107T052209_N0500_R062_T43PFN_20230425T035417.SAFE",
+        "acquisition_date": "2020-01-07T05:22:09.024000Z",
+        "cloud_cover": 5.024919
+      },
+      {
+        "id": "a41e7c04-8b21-4fda-85ed-53324f8a2b8d",
+        "name": "S2A_MSIL2A_20200112T052201_N0500_R062_T43PFN_20230428T035508.SAFE",
+        "acquisition_date": "2020-01-12T05:22:01.024000Z",
+        "cloud_cover": 0.17842500000000003
+      },
+      {
+        "id": "1ba2ec1f-d94a-4a1e-94a8-97a65a4eb64a",
+        "name": "S2B_MSIL2A_20200114T051149_N0500_R019_T43PFN_20230427T074537.SAFE",
+        "acquisition_date": "2020-01-14T05:11:49.024000Z",
+        "cloud_cover": 3.959158
+      },
+      {
+        "id": "3f4fdc24-de8c-4158-aec6-5bb4dda1b3b8",
+        "name": "S2B_MSIL2A_20200117T052139_N0500_R062_T43PFN_20230628T031459.SAFE",
+        "acquisition_date": "2020-01-17T05:21:39.024000Z",
+        "cloud_cover": 5.158631
+      },
+      {
+        "id": "e640a269-a31a-45f2-be2c-aa87f7e6e265",
+        "name": "S2A_MSIL2A_20200122T052111_N0500_R062_T43PFN_20230427T224705.SAFE",
+        "acquisition_date": "2020-01-22T05:21:11.024000Z",
+        "cloud_cover": 0.000366
+      }
+    ]
+  },
+  "2021": {
+    "count": 5,
+    "candidates": [
+      {
+        "id": "2cb340a3-ff74-44d2-bc30-a287ea1da1bb",
+        "name": "S2A_MSIL2A_20210126T052111_N0500_R062_T43PFN_20230528T111808.SAFE",
+        "acquisition_date": "2021-01-26T05:21:11.024000Z",
+        "cloud_cover": 2.343979
+      },
+      {
+        "id": "cd1ee961-b4f5-4543-8baf-cc1df001ec26",
+        "name": "S2B_MSIL2A_20210128T051049_N0500_R019_T43PFN_20230528T162307.SAFE",
+        "acquisition_date": "2021-01-28T05:10:49.024000Z",
+        "cloud_cover": 0.34001
+      },
+      {
+        "id": "4afc9278-357c-4d5e-bd55-cb3708652706",
+        "name": "S2B_MSIL2A_20210131T052039_N0500_R062_T43PFN_20230603T042813.SAFE",
+        "acquisition_date": "2021-01-31T05:20:39.024000Z",
+        "cloud_cover": 2.46856
+      },
+      {
+        "id": "2c1ad337-b724-43f4-b042-221ed2e9509b",
+        "name": "S2A_MSIL2A_20210202T051031_N0500_R019_T43PFN_20230530T012000.SAFE",
+        "acquisition_date": "2021-02-02T05:10:31.024000Z",
+        "cloud_cover": 0.214179
+      },
+      {
+        "id": "01efb627-8470-4e06-8727-4df18a7bca3c",
+        "name": "S2A_MSIL2A_20210205T052011_N0500_R062_T43PFN_20230517T180119.SAFE",
+        "acquisition_date": "2021-02-05T05:20:11.024000Z",
+        "cloud_cover": 1.035727
+      }
+    ]
+  }
+}

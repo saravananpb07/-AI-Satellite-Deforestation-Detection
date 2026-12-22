@@ -1,0 +1,24 @@
+coverage_type,metric,asset,class_code,class_name,pixel_count,total_pixels,percentage,notes
+observed_sample_native_20m,SCL_class_count,SCL,0,no_data,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,1,saturated_or_defective,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,2,dark_area_ambiguous,58,16384,0.354004,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,3,cloud_shadow,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,4,vegetation,1844,16384,11.254883,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,5,not_vegetated,14413,16384,87.969971,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,6,water,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,7,unclassified,69,16384,0.421143,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,8,cloud_medium_probability,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,9,cloud_high_probability,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,10,thin_cirrus,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_native_20m,SCL_class_count,SCL,11,snow_or_ice,0,16384,0.000000,Observed sample only; not a forest label.
+observed_sample_10m_equivalent,valid_pixels,B02,,,65536,65536,100.000000,10 m band grid
+observed_sample_10m_equivalent,valid_pixels,B03,,,65536,65536,100.000000,10 m band grid
+observed_sample_10m_equivalent,valid_pixels,B04,,,65536,65536,100.000000,10 m band grid
+observed_sample_10m_equivalent,valid_pixels,B08,,,65536,65536,100.000000,10 m band grid
+observed_sample_10m_equivalent,common_valid_four_bands,ALL_FOUR,,,65536,65536,100.000000,10 m grid
+observed_sample_10m_equivalent,valid_SCL_native,SCL,,,16384,16384,100.000000,20 m grid
+observed_sample_10m_equivalent,common_valid_all_five,ALL_FIVE,,,65536,65536,100.000000,SCL mapped by nearest neighbour
+observed_sample_10m_equivalent,SCL_excluded_or_uncertain,SCL,,,508,65536,0.775146,"Classes 0,1,2,3,7,8,9,10,11 plus unexpected"
+observed_sample_10m_equivalent,clear_land_4_5_common_valid,ALL_FIVE,,,65028,65536,99.224854,SCL clear-land candidates only
+observed_sample_10m_equivalent,water_6_common_valid,ALL_FIVE,,,0,65536,0.000000,Water tracked separately
+observed_sample_common_valid,excluded_pct_among_common_valid,ALL_FIVE,,,508,65536,0.775146,Excluded/uncertain among common valid pixels.

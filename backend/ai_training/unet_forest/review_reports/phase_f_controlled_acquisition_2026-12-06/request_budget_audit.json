@@ -1,0 +1,41 @@
+{
+  "total_requests": 5,
+  "max_requests": 43,
+  "log": [
+    {
+      "seq": 1,
+      "kind": "auth",
+      "host": "identity.dataspace.copernicus.eu",
+      "status_code": 200,
+      "error": null
+    },
+    {
+      "seq": 2,
+      "kind": "catalogue_2020",
+      "host": "catalogue.dataspace.copernicus.eu",
+      "status_code": 200,
+      "error": null
+    },
+    {
+      "seq": 3,
+      "kind": "catalogue_2021",
+      "host": "catalogue.dataspace.copernicus.eu",
+      "status_code": 200,
+      "error": null
+    },
+    {
+      "seq": 4,
+      "kind": "download_2020",
+      "host": "sh.dataspace.copernicus.eu",
+      "status_code": 200,
+      "error": null
+    },
+    {
+      "seq": 5,
+      "kind": "download_2021",
+      "host": "sh.dataspace.copernicus.eu",
+      "status_code": 200,
+      "error": null
+    }
+  ]
+}

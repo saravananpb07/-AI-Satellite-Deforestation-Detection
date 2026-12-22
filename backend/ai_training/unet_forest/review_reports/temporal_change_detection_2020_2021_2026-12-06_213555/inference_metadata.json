@@ -1,0 +1,11 @@
+{
+  "checkpoint_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\runs\\resnet34_unet_2021_spatial_v2\\best.pt",
+  "epoch_completed": 30,
+  "best_iou": 0.8214414178536886,
+  "normalization_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\normalization.json",
+  "normalization_sha256": "897448427448d1cd3c7cf8cdb384d436d00ca268fbf906e56b39cf1c5143305d",
+  "device": "cuda:0",
+  "threshold": 0.5,
+  "inference_time_2020_ms": 388.5,
+  "inference_time_2021_ms": 48.45
+}

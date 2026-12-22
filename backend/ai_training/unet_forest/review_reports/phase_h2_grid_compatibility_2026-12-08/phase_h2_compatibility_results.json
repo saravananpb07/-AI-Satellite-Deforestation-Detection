@@ -1,0 +1,92 @@
+{
+  "audited_at_utc": "2026-12-08T05:04:43.052263+00:00",
+  "device": "cuda:0",
+  "checkpoint": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\runs\\resnet34_unet_2021_spatial_v2\\best.pt",
+  "model_shape_tests": {
+    "256x256": {
+      "input_shape": [
+        1,
+        4,
+        256,
+        256
+      ],
+      "output_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true,
+      "exact_spatial_match": true
+    },
+    "512x512": {
+      "input_shape": [
+        1,
+        4,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        1,
+        512,
+        512
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true,
+      "exact_spatial_match": true
+    },
+    "540x512": {
+      "input_shape": [
+        1,
+        4,
+        540,
+        512
+      ],
+      "output_shape": [
+        1,
+        1,
+        540,
+        512
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true,
+      "exact_spatial_match": true
+    }
+  },
+  "normalize_image_direct_540x512": {
+    "accepted": false,
+    "error": "ValueError: Expected a uint16 image shaped (4, 256, 256)."
+  },
+  "tiled_256x256_coverage_of_540x512": {
+    "accepted": true,
+    "tile_count": 6,
+    "tile_origins_rc": [
+      [
+        28,
+        0
+      ],
+      [
+        28,
+        256
+      ],
+      [
+        284,
+        0
+      ],
+      [
+        284,
+        256
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        256
+      ]
+    ]
+  }
+}

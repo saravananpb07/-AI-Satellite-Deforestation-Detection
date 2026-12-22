@@ -1,0 +1,250 @@
+{
+  "assessment_date": "2026-12-03",
+  "classification_legend": [
+    "VERIFIED",
+    "ESTIMATED",
+    "UNVERIFIED",
+    "BLOCKED"
+  ],
+  "authentication": {
+    "status": "VERIFIED",
+    "token_endpoint": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
+    "http_status": 200,
+    "token_expiry_seconds": 1800,
+    "credentials_or_token_written_or_printed": false
+  },
+  "catalogue": {
+    "status": "VERIFIED",
+    "endpoint": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+    "collection": "SENTINEL-2",
+    "product_type": "Sentinel-2 L2A",
+    "date_range_utc": {
+      "start_inclusive": "2021-01-01T00:00:00Z",
+      "end_exclusive": "2022-01-01T00:00:00Z"
+    },
+    "cloud_metadata": "OData Attributes.cloudCover; tile-level only"
+  },
+  "statistical_api": {
+    "status": "VERIFIED",
+    "endpoint": "https://sh.dataspace.copernicus.eu/statistics/v1",
+    "http_status": 200,
+    "data_collection": "sentinel-2-l2a",
+    "response_type": "aggregate JSON statistics; no imagery response",
+    "one_second_input_time_filter": true,
+    "daily_aggregation_interval": "P1D",
+    "grid_resolution_m": 100,
+    "upsampling": "NEAREST",
+    "downsampling": "NEAREST",
+    "qa_bands_used": {
+      "SCL": "20 m native",
+      "CLP": "160 m native; byte scale 0-255",
+      "CLM": "160 m native; 0 clear, 1 cloud, 255 missing/no data",
+      "dataMask": "source data/no-data validity"
+    },
+    "clp_cloud_threshold": "CLP >= 102/255, approximately 40%",
+    "clear_rule": "SCL in {4,5,6}, CLM=0, and CLP<102; 2021 SCL class 2 is excluded as dark/topographic shadow",
+    "denominator": "geometryPixelCount; all geometry samples were dataMask-valid, so geometryPixelCount equals valid sample count",
+    "exact_product_id_pinning": "UNVERIFIED; the statistics request selected by a one-second acquisition time window and did not return product IDs",
+    "quota_or_payment_response": "No authorization, payment, or quota error was returned; account billing state was not queried"
+  },
+  "regions": {
+    "Bastar": {
+      "status": "VERIFIED for the selected acquisition at the 100 m statistics grid",
+      "aoi_wsen_epsg4326": [
+        82.0,
+        19.0,
+        83.0,
+        20.0
+      ],
+      "statistics_crs": "EPSG:32644",
+      "selected_scene": {
+        "scene_key": "S2B_20210224T045759_R119",
+        "acquisition_start_utc": "2021-02-24T04:57:59.024000Z",
+        "platform": "S2B",
+        "relative_orbit": "119",
+        "processing_baseline": "0500",
+        "mgrs_tiles": [
+          "44QNG",
+          "44QNH",
+          "44QPG",
+          "44QPH",
+          "44QQG",
+          "44QQH"
+        ],
+        "product_ids": [
+          "bb18b403-2035-4a26-b56d-0f99661c33a3",
+          "cf106b6a-c752-4191-b3f0-83b9c7c722fb",
+          "94407d34-a921-4f39-80c6-c65ce1ba222e",
+          "4ff1b679-098b-42cc-8ee6-64f584ffcfd9",
+          "b2ff586c-4821-45f9-80ea-a0113f08f477",
+          "0629df42-09b1-4f67-a6cf-bbe720feca48"
+        ],
+        "odata_footprint_union_coverage_percent": 100.0,
+        "footprint_status": "VERIFIED"
+      },
+      "pixel_statistics": {
+        "status": "VERIFIED at 100 m nearest-neighbor output grid",
+        "geometry_pixel_count": 1163505,
+        "sample_count_bbox": 1181844,
+        "no_data_count_bbox_including_outside_geometry": 18339,
+        "valid_aoi_sample_count": 1163505,
+        "invalid_or_no_data_pixels_within_aoi": 0,
+        "invalid_or_no_data_percent_aoi": 0.0,
+        "clear_combined_pixels": 1141782,
+        "clear_combined_percent_of_geometry_pixels": 98.132969,
+        "scl_class_pixels": {
+          "class_2_dark_topographic_shadow": 1700,
+          "class_3_cloud_shadow": 0,
+          "class_4_vegetation_or_class_5_not_vegetated": 1128901,
+          "class_6_water": 12889,
+          "class_7_unclassified": 20013,
+          "class_8_or_9_cloud": 0,
+          "class_10_cirrus": 2,
+          "class_11_snow_or_ice": 0,
+          "class_1_saturated_or_defective": 0,
+          "class_0_missing_scl": 0
+        },
+        "qa_flags": {
+          "clm_cloud_pixels": 0,
+          "clm_missing_pixels": 0,
+          "clp_at_or_above_40_percent_pixels": 10,
+          "missing_qa_pixels_within_valid_aoi_samples": 0
+        }
+      },
+      "annual_catalogue_temporal_context": {
+        "unique_acquisition_orbit_groups": 73,
+        "groups_with_all_six_expected_mgrs_ids": 73,
+        "complete_id_groups_with_max_tile_cloud_cover_at_or_below_20_percent": 20,
+        "monthly_group_counts_jan_to_dec": [
+          6,
+          5,
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7
+        ],
+        "annual_per_pixel_clear_frequency": "UNVERIFIED; only the selected acquisition was evaluated"
+      },
+      "worldcover_class_10_percent": 29.14,
+      "geographic_independence": "VERIFIED; no overlap with N11E076 train/validation footprint"
+    },
+    "Eastern Arunachal": {
+      "status": "VERIFIED for the selected acquisition at the 100 m statistics grid",
+      "aoi_wsen_epsg4326": [
+        92.0,
+        27.0,
+        93.0,
+        28.0
+      ],
+      "statistics_crs": "EPSG:32647",
+      "selected_scene": {
+        "scene_key": "S2A_20210101T043151_R133",
+        "acquisition_start_utc": "2021-01-01T04:31:51.024000Z",
+        "platform": "S2A",
+        "relative_orbit": "133",
+        "processing_baseline": "0500",
+        "mgrs_tiles": [
+          "46RCQ",
+          "46RCR",
+          "46RCS",
+          "46RDQ",
+          "46RDR",
+          "46RDS",
+          "46REQ",
+          "46RER",
+          "46RES"
+        ],
+        "product_ids": [
+          "5a0f7f01-f956-429d-b83a-c78774cf22f1",
+          "39b435b9-1925-40dd-aefb-7ba69fc6797a",
+          "9dd3f204-ba5a-4155-bb29-a814ae8e10d6",
+          "c46ac643-5349-47e5-9440-736880d1fb75",
+          "cde8511e-b516-4049-8e30-a4949831ebfa",
+          "d0b94831-c286-4ea3-97f7-c7cb2ea95658",
+          "6c606f94-7cff-49a3-b0a9-f64b20c8e994",
+          "0577b27b-c744-478d-83d4-c4bd613a2b6d",
+          "5ef229b2-97a5-4a3e-9aa1-163d36d50895"
+        ],
+        "odata_footprint_union_coverage_percent": 100.0,
+        "footprint_status": "VERIFIED"
+      },
+      "pixel_statistics": {
+        "status": "VERIFIED at 100 m nearest-neighbor output grid",
+        "geometry_pixel_count": 1107496,
+        "sample_count_bbox": 1222200,
+        "no_data_count_bbox_including_outside_geometry": 114704,
+        "valid_aoi_sample_count": 1107496,
+        "invalid_or_no_data_pixels_within_aoi": 0,
+        "invalid_or_no_data_percent_aoi": 0.0,
+        "clear_combined_pixels": 889621,
+        "clear_combined_percent_of_geometry_pixels": 80.327243,
+        "scl_class_pixels": {
+          "class_2_dark_topographic_shadow": 132462,
+          "class_3_cloud_shadow": 749,
+          "class_4_vegetation_or_class_5_not_vegetated": 897330,
+          "class_6_water": 1772,
+          "class_7_unclassified": 339,
+          "class_8_or_9_cloud": 2684,
+          "class_10_cirrus": 0,
+          "class_11_snow_or_ice": 72160,
+          "class_1_saturated_or_defective": 0,
+          "class_0_missing_scl": 0
+        },
+        "qa_flags": {
+          "clm_cloud_pixels": 6528,
+          "clm_missing_pixels": 0,
+          "clp_at_or_above_40_percent_pixels": 12187,
+          "missing_qa_pixels_within_valid_aoi_samples": 0
+        }
+      },
+      "annual_catalogue_temporal_context": {
+        "unique_acquisition_orbit_groups": 146,
+        "groups_with_all_nine_expected_mgrs_ids": 73,
+        "complete_id_groups_with_max_tile_cloud_cover_at_or_below_20_percent": 5,
+        "monthly_group_counts_jan_to_dec": [
+          13,
+          11,
+          12,
+          12,
+          13,
+          12,
+          12,
+          13,
+          12,
+          12,
+          12,
+          12
+        ],
+        "annual_per_pixel_clear_frequency": "UNVERIFIED; only the selected acquisition was evaluated"
+      },
+      "worldcover_class_10_percent": 69.19,
+      "geographic_independence": "VERIFIED; no overlap with N11E076 train/validation footprint"
+    }
+  },
+  "recommendation": {
+    "best_candidate": "Bastar",
+    "basis": [
+      "Selected full-coverage scene has 98.132969% combined-clear samples at the 100 m grid versus 80.327243% for selected Eastern Arunachal scene",
+      "Both selected scene groups have 100% OData product-footprint union coverage and zero invalid dataMask pixels in the AOI at the requested grid",
+      "Eastern Arunachal has substantial SCL class-2 dark/topographic-shadow and class-11 snow pixels in the selected observation",
+      "Catalogue temporal context shows more complete-tile, low-tile-cloud groups in Bastar, but this is not annual pixel QA"
+    ],
+    "acquisition_readiness": "NOT READY for reproducible imagery acquisition until the existing Process API route's exact-product selection and 10 m aligned export are verified; selected AOI/time/QA evidence is otherwise strong for Bastar",
+    "valid_256px_patch_yield": "UNVERIFIED; aggregate 100 m statistics do not preserve spatial clustering needed to test the 90% per-patch validity threshold"
+  },
+  "preservation": {
+    "no_satellite_imagery_downloaded": true,
+    "no_complete_worldcover_raster_downloaded": true,
+    "dataset_or_patch_modifications": false,
+    "normalization_json_modified": false,
+    "application_code_modified": false,
+    "packages_installed": false,
+    "training_or_inference_performed": false
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "0.4": {
+    "forest_2020_pct": 88.78,
+    "forest_2021_pct": 89.11,
+    "loss_pixels": 5597,
+    "gain_pixels": 6455,
+    "loss_area_ha": 46.8997,
+    "gain_area_ha": 54.0893,
+    "net_change_ha": 7.1896
+  },
+  "0.5": {
+    "forest_2020_pct": 86.51,
+    "forest_2021_pct": 86.44,
+    "loss_pixels": 7037,
+    "gain_pixels": 6864,
+    "loss_area_ha": 58.9661,
+    "gain_area_ha": 57.5165,
+    "net_change_ha": -1.4496
+  },
+  "0.6": {
+    "forest_2020_pct": 83.93,
+    "forest_2021_pct": 83.32,
+    "loss_pixels": 8780,
+    "gain_pixels": 7162,
+    "loss_area_ha": 73.5715,
+    "gain_area_ha": 60.0136,
+    "net_change_ha": -13.5579
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "total_downloaded_bytes": 3014715,
+  "max_budget_bytes": 10485760,
+  "files": [
+    {
+      "year": "2020",
+      "status": "validated",
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2020_20200122_rgbnir_scl.tif",
+      "bytes": 1497035,
+      "sha256": "491d567aa237c19bde9863e1e9d10e27a73f112403dfe1c58fcf9f2a6f91c241"
+    },
+    {
+      "year": "2021",
+      "status": "validated",
+      "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2021_20210202_rgbnir_scl.tif",
+      "bytes": 1517680,
+      "sha256": "d63a1e26c813155a18b19a49e4ea599df9ac600e6336e36fd094a86a6637f11e"
+    }
+  ]
+}

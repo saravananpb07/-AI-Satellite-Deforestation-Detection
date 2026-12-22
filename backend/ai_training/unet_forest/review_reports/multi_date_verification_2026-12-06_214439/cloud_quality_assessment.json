@@ -1,0 +1,6 @@
+{
+  "scl_available": false,
+  "cloud_probability_available": false,
+  "shadow_mask_available": false,
+  "limitation": "No local cloud/shadow quality layers exist for either year."
+}

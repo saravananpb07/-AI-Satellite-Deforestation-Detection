@@ -1,0 +1,27 @@
+{
+  "final_classification": "INSUFFICIENT TEMPORAL EVIDENCE",
+  "regions": [
+    {
+      "region_id": "LOSS-0008",
+      "area_ha": 1.2402,
+      "centroid": {
+        "lat": 11.52085,
+        "lon": 76.515349
+      },
+      "usable_individual_dates": 0,
+      "hansen_lossyear_at_bbox": 0,
+      "provisional_classification": "INSUFFICIENT EVIDENCE"
+    },
+    {
+      "region_id": "LOSS-0526",
+      "area_ha": 1.6089,
+      "centroid": {
+        "lat": 11.481787,
+        "lon": 76.501907
+      },
+      "usable_individual_dates": 0,
+      "hansen_lossyear_at_bbox": 0,
+      "provisional_classification": "INSUFFICIENT EVIDENCE"
+    }
+  ]
+}

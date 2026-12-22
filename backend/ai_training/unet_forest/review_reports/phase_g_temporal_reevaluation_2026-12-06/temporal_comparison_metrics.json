@@ -1,0 +1,16 @@
+{
+  "projected_crs": "EPSG:32643",
+  "pixel_area_m2": 83.7944,
+  "valid_intersection_pixels": 259486,
+  "excluded_pixels": 2658,
+  "valid_intersection_pct": 98.99,
+  "forest_cover_2020_pct": 93.8,
+  "forest_cover_2021_pct": 89.23,
+  "stable_forest_pixels": 229986,
+  "stable_non_forest_pixels": 14534,
+  "potential_forest_loss_pixels": 13402,
+  "potential_forest_gain_pixels": 1564,
+  "potential_forest_loss_ha": 112.3013,
+  "potential_forest_gain_ha": 13.1054,
+  "net_forest_cover_change_ha": -99.1958
+}

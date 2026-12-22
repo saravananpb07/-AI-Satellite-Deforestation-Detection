@@ -1,0 +1,22 @@
+{
+  "evaluated_at_utc": "2026-12-06T16:05:57.865170+00:00",
+  "projected_crs": "EPSG:32643",
+  "pixel_area_m2": 83.7944,
+  "pixel_area_ha": 0.00837944,
+  "total_pixels": 262144,
+  "total_valid_pixels": 262144,
+  "invalid_pixels": 0,
+  "stable_forest_pixels": 219732,
+  "potential_forest_loss_pixels": 7037,
+  "potential_forest_gain_pixels": 6864,
+  "stable_non_forest_pixels": 28511,
+  "forest_cover_2020_pct": 86.51,
+  "forest_cover_2021_pct": 86.44,
+  "potential_forest_loss_ha": 58.9661,
+  "potential_forest_gain_ha": 57.5165,
+  "net_forest_cover_change_ha": -1.4496,
+  "relative_change_vs_2020_pct": -0.08,
+  "connected_loss_regions_total": 556,
+  "connected_loss_regions_ge_mmu_5px": 277,
+  "matches_previous_2020_mask": true
+}

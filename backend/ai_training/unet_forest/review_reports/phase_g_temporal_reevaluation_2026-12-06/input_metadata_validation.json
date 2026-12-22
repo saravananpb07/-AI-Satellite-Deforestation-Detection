@@ -1,0 +1,76 @@
+{
+  "validated_at_utc": "2026-12-06T16:27:02.856583+00:00",
+  "identical_spatial_transform": true,
+  "2020-01-22": {
+    "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2020_20200122_rgbnir_scl.tif",
+    "sha256": "491d567aa237c19bde9863e1e9d10e27a73f112403dfe1c58fcf9f2a6f91c241",
+    "sha256_matches_phase_f": true,
+    "crs": "EPSG:4326",
+    "transform": [
+      8.333333333332416e-05,
+      0.0,
+      76.47866666666667,
+      0.0,
+      -8.333333333333456e-05,
+      11.521333333333333
+    ],
+    "bounds": [
+      76.47866666666667,
+      11.478666666666665,
+      76.52133333333333,
+      11.521333333333333
+    ],
+    "width": 512,
+    "height": 512,
+    "count": 5,
+    "dtypes": [
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16"
+    ],
+    "res": [
+      8.333333333332416e-05,
+      8.333333333333456e-05
+    ],
+    "nodata": null
+  },
+  "2021-02-02": {
+    "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\phase_f_controlled_acquisition_2026-12-06\\s2_l2a_2021_20210202_rgbnir_scl.tif",
+    "sha256": "d63a1e26c813155a18b19a49e4ea599df9ac600e6336e36fd094a86a6637f11e",
+    "sha256_matches_phase_f": true,
+    "crs": "EPSG:4326",
+    "transform": [
+      8.333333333332416e-05,
+      0.0,
+      76.47866666666667,
+      0.0,
+      -8.333333333333456e-05,
+      11.521333333333333
+    ],
+    "bounds": [
+      76.47866666666667,
+      11.478666666666665,
+      76.52133333333333,
+      11.521333333333333
+    ],
+    "width": 512,
+    "height": 512,
+    "count": 5,
+    "dtypes": [
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16"
+    ],
+    "res": [
+      8.333333333332416e-05,
+      8.333333333333456e-05
+    ],
+    "nodata": null
+  },
+  "checkpoint_sha256": "d83073cd351815d58b276d337ad5ea7ef4ad3b1f679910e89fdb694a17e60dac",
+  "normalization_sha256": "897448427448d1cd3c7cf8cdb384d436d00ca268fbf906e56b39cf1c5143305d"
+}

@@ -1,0 +1,9 @@
+{
+  "remaining_scenes_max": 8,
+  "remaining_http_requests_max": 38,
+  "remaining_bytes_max": 49414085,
+  "current_512x512_est_8_scenes_mb": 11.58,
+  "recommended_512x540_est_8_scenes_mb": 12.21,
+  "additional_mb_for_250m_buffer": 0.63,
+  "within_existing_budget": true
+}

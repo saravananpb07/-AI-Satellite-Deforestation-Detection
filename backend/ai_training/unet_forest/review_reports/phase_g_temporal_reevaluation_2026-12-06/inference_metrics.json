@@ -1,0 +1,46 @@
+{
+  "device": "cuda:0",
+  "checkpoint": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\runs\\resnet34_unet_2021_spatial_v2\\best.pt",
+  "architecture": "ResNet34UNet",
+  "threshold": 0.5,
+  "2020-01-22": {
+    "inference_time_ms": 349.08,
+    "valid_pixels": 259651,
+    "forest_pixels": 243530,
+    "forest_cover_pct": 93.79,
+    "mean_probability": 0.932
+  },
+  "2021-02-02": {
+    "inference_time_ms": 45.16,
+    "valid_pixels": 260898,
+    "forest_pixels": 232577,
+    "forest_cover_pct": 89.14,
+    "mean_probability": 0.8791
+  },
+  "reflectance_vs_annual_median": {
+    "B04_Red": {
+      "2020_single_mean": 0.03361,
+      "2020_median_comp_mean": 0.05236,
+      "2021_single_mean": 0.04605,
+      "2021_median_comp_mean": 0.05296
+    },
+    "B03_Green": {
+      "2020_single_mean": 0.04002,
+      "2020_median_comp_mean": 0.06631,
+      "2021_single_mean": 0.05536,
+      "2021_median_comp_mean": 0.06836
+    },
+    "B02_Blue": {
+      "2020_single_mean": 0.02131,
+      "2020_median_comp_mean": 0.04493,
+      "2021_single_mean": 0.03274,
+      "2021_median_comp_mean": 0.04692
+    },
+    "B08_NIR": {
+      "2020_single_mean": 0.22972,
+      "2020_median_comp_mean": 0.28999,
+      "2021_single_mean": 0.28383,
+      "2021_median_comp_mean": 0.29653
+    }
+  }
+}

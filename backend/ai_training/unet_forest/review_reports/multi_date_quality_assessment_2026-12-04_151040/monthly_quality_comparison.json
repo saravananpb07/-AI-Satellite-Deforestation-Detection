@@ -1,0 +1,120 @@
+{
+  "assessment_date": "2026-12-04",
+  "assessment_status": "BLOCKED_BEFORE_MULTI_DATE_STATISTICS",
+  "stop_reason": "Official Sentinel Hub Statistical API request schema does not provide an OData product UUID selector for Sentinel-2 L2A. It filters by time range and mosaicking options; the response does not return source product IDs. Exact-product identity therefore cannot be proven for per-product statistics.",
+  "statistical_api_requests_made_this_phase": 0,
+  "imagery_or_worldcover_downloaded": false,
+  "statistics_resolution_for_prior_baseline_m": 100,
+  "prior_baseline_rule": "SCL in {4,5,6}, CLM=0, CLP<102/255; class 2 excluded; percentages use geometryPixelCount",
+  "catalogue_date_range_utc": {
+    "start_inclusive": "2021-01-01T00:00:00Z",
+    "end_exclusive": "2022-01-01T00:00:00Z"
+  },
+  "monthly_catalogue_availability": {
+    "method": "Recounted acquisition/orbit groups from the existing 2021 scene_metadata_summary.csv; complete expected MGRS sets are catalogue-record completeness only, not verified per-date footprint unions.",
+    "low_cloud_metadata_rule": "Every catalogue tile record in a complete expected MGRS group has cloud_cover_percent_tile_metadata <= 20; this is not pixel-level clear coverage.",
+    "regions": {
+      "Bastar": {
+        "expected_mgrs_tiles": 6,
+        "annual_acquisition_orbit_groups": 73,
+        "annual_groups_with_complete_expected_mgrs_set": 73,
+        "annual_complete_groups_with_all_tile_cloud_metadata_le_20_percent": 20,
+        "monthly": [
+          {"month": "2021-01", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 3, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-02", "acquisition_orbit_groups": 5, "complete_expected_mgrs_groups": 5, "complete_groups_all_tiles_cloud_le_20": 4, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-03", "acquisition_orbit_groups": 7, "complete_expected_mgrs_groups": 7, "complete_groups_all_tiles_cloud_le_20": 3, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-04", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 4, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-05", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 1, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-06", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 1, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-07", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-08", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-09", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-10", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 1, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-11", "acquisition_orbit_groups": 6, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 1, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-12", "acquisition_orbit_groups": 7, "complete_expected_mgrs_groups": 7, "complete_groups_all_tiles_cloud_le_20": 2, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"}
+        ]
+      },
+      "Eastern Arunachal": {
+        "expected_mgrs_tiles": 9,
+        "annual_acquisition_orbit_groups": 146,
+        "annual_groups_with_complete_expected_mgrs_set": 73,
+        "annual_complete_groups_with_all_tile_cloud_metadata_le_20_percent": 5,
+        "monthly": [
+          {"month": "2021-01", "acquisition_orbit_groups": 13, "complete_expected_mgrs_groups": 7, "complete_groups_all_tiles_cloud_le_20": 2, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-02", "acquisition_orbit_groups": 11, "complete_expected_mgrs_groups": 5, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-03", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 1, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-04", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-05", "acquisition_orbit_groups": 13, "complete_expected_mgrs_groups": 7, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-06", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-07", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-08", "acquisition_orbit_groups": 13, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-09", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-10", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 0, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-11", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 1, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"},
+          {"month": "2021-12", "acquisition_orbit_groups": 12, "complete_expected_mgrs_groups": 6, "complete_groups_all_tiles_cloud_le_20": 1, "per_pixel_quality": "NOT_ASSESSED_THIS_PHASE"}
+        ]
+      }
+    }
+  },
+  "prior_single_date_pixel_quality_baseline": {
+    "source": "review_reports/per_pixel_quality_assessment_2026-12-03_161441/scene_quality_statistics.csv",
+    "warning": "One observation per region only; these values are not multi-date or annual estimates.",
+    "Bastar": {
+      "scene_key": "S2B_20210224T045759_R119",
+      "acquisition_date_utc": "2021-02-24",
+      "product_footprint_union_coverage_percent": 100.0,
+      "combined_clear_percent_100m": 98.132969,
+      "scl_cloud_8_9_percent": 0.0,
+      "scl_cirrus_10_percent": 0.000172,
+      "scl_cloud_shadow_3_percent": 0.0,
+      "scl_dark_topographic_shadow_2_percent": 0.14611,
+      "scl_snow_11_percent": 0.0,
+      "scl_water_6_percent": 1.107773,
+      "invalid_nodata_percent_within_aoi": 0.0,
+      "clm_cloud_percent": 0.0,
+      "clm_missing_percent": 0.0,
+      "clp_ge_40_percent": 0.000859,
+      "scl_and_clm_missing_percent": 0.0,
+      "exact_product_id_pinned": false
+    },
+    "Eastern Arunachal": {
+      "scene_key": "S2A_20210101T043151_R133",
+      "acquisition_date_utc": "2021-01-01",
+      "product_footprint_union_coverage_percent": 100.0,
+      "combined_clear_percent_100m": 80.327243,
+      "scl_cloud_8_9_percent": 0.242349,
+      "scl_cirrus_10_percent": 0.0,
+      "scl_cloud_shadow_3_percent": 0.06763,
+      "scl_dark_topographic_shadow_2_percent": 11.960495,
+      "scl_snow_11_percent": 6.515599,
+      "scl_water_6_percent": 0.160001,
+      "invalid_nodata_percent_within_aoi": 0.0,
+      "clm_cloud_percent": 0.589438,
+      "clm_missing_percent": 0.0,
+      "clp_ge_40_percent": 1.10041,
+      "scl_and_clm_missing_percent": 0.0,
+      "exact_product_id_pinned": false
+    }
+  },
+  "annual_test_dataset_suitability": {
+    "monthly_pixel_quality_distribution": "UNVERIFIED; no additional exact-product statistics were requested",
+    "complete_aoi_footprint_by_month": "UNVERIFIED; only the selected prior scene groups were checked by OData footprint union",
+    "matching_qa_per_exact_product": "UNVERIFIED",
+    "potential_256x256_valid_patch_yield": "UNVERIFIED; requires raster-level spatial validity masks",
+    "geographic_independence_from_existing_train_validation": "VERIFIED in prior spatial-footprint review for both candidate AOIs"
+  },
+  "recommendation": {
+    "preferred_candidate": "Bastar (provisional; based on prior single-date quality and catalogue metadata only)",
+    "multi_date_comparison_conclusive": false,
+    "exact_product_statistics_reproducible": false,
+    "imagery_acquisition_authorized_or_started": false,
+    "next_action": "Before further statistics or any acquisition, obtain and verify a provider-supported exact-product pinning method or use an authorized product-specific metadata/statistics mechanism without downloading imagery. If none exists, do not claim product-specific QA."
+  },
+  "sources": [
+    "https://docs.sentinel-hub.com/api/latest/reference/openapi.v1.yaml",
+    "https://docs.sentinel-hub.com/api/latest/data/data-fusion/",
+    "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Statistical.html",
+    "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Statistical/Examples.html",
+    "https://documentation.dataspace.copernicus.eu/APIs/OData.html"
+  ]
+}

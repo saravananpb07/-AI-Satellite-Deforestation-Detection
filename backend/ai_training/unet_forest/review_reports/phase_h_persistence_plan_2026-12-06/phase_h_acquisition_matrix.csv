@@ -1,0 +1,4 @@
+target_year,target_date_window,candidate_dates_known_locally,cloud_cover_max_pct,required_bands,spatial_coverage,expected_dimensions,expected_file_size_mb,data_quality_concerns,suitable_for_2020_2021_comparison
+2022,2022-01-01 to 2022-03-31 (dry season),None (0 local scenes),15.0,"B04, B03, B02, B08, SCL",Covers LOSS-0008 + Phase F 512x512 grid,512x512x5,1.5,Seasonal timing vs Jan 22 / Feb 02; cloud/shadow checked via SCL,Yes (target)
+2025,2025-01-01 to 2025-03-31 (dry season),None (0 local scenes),15.0,"B04, B03, B02, B08, SCL",Covers LOSS-0008 + Phase F 512x512 grid,512x512x5,1.5,3-year gap (2022-2025); regrowth vs clearing checked via NDVI/SCL,Yes (target)
+2026,2026-01-01 to 2026-03-31 (dry season),None (0 local scenes),15.0,"B04, B03, B02, B08, SCL",Covers LOSS-0008 + Phase F 512x512 grid,512x512x5,1.5,Current-year availability unverified offline,Yes (target)

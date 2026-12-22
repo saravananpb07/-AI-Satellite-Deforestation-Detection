@@ -1,0 +1,53 @@
+{
+  "inventoried_at_utc": "2026-12-06T16:14:39.900896+00:00",
+  "sentinel2_individual_acquisitions": [],
+  "sentinel2_annual_composites": [
+    {
+      "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\sentinel2_rgbnir_2020_N11E076.tif",
+      "year": 2020,
+      "type": "annual_median_composite",
+      "bands": [
+        "B04",
+        "B03",
+        "B02",
+        "B08"
+      ],
+      "has_scl": false,
+      "has_cloud_prob": false
+    },
+    {
+      "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\sentinel2_rgbnir_2021_N11E076.tif",
+      "year": 2021,
+      "type": "annual_median_composite",
+      "bands": [
+        "B04",
+        "B03",
+        "B02",
+        "B08"
+      ],
+      "has_scl": false,
+      "has_cloud_prob": false
+    }
+  ],
+  "sentinel1_sar": [],
+  "supporting_data": [
+    {
+      "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\worldcover_2020_N09E075.tif",
+      "type": "landcover_2020"
+    },
+    {
+      "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\worldcover_2021_N09E075.tif",
+      "type": "landcover_2021"
+    },
+    {
+      "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\hansen_lossyear_20N070E.tif",
+      "type": "hansen_lossyear_30m",
+      "values_at_targets": {
+        "LOSS-0008": 0,
+        "LOSS-0526": 0
+      }
+    }
+  ],
+  "multi_date_verification_possible": false,
+  "blocker": "No individual multi-date Sentinel-2 L1C/L2A acquisitions, no SCL/cloud-shadow layers, and no Sentinel-1 SAR imagery exist locally."
+}

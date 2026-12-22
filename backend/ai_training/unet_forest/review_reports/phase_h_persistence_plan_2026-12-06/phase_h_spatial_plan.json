@@ -1,0 +1,24 @@
+{
+  "candidate_id": "LOSS-0008",
+  "area_ha": 1.2402,
+  "area_pixels": 148,
+  "centroid": {"lat": 11.52085, "lon": 76.515349},
+  "polygon_epsg4326": [[76.51458333333333, 11.520249999999999], [76.51650000000001, 11.520249999999999], [76.51650000000001, 11.521333333333333], [76.51458333333333, 11.521333333333333], [76.51458333333333, 11.520249999999999]],
+  "raster_bbox_12000": {"col_min": 6175, "row_min": 5744, "col_max": 6198, "row_max": 5757},
+  "target_acquisition_grid": {
+    "crs": "EPSG:4326",
+    "bbox": [76.47866666666667, 11.478666666666665, 76.52133333333333, 11.521333333333333],
+    "width": 512,
+    "height": 512,
+    "bands": ["B04", "B03", "B02", "B08", "SCL"],
+    "dtype": "uint16",
+    "note": "Matches Phase F/G 512x512 grid 1:1; LOSS-0008 sits along the northern edge (row 5744)."
+  },
+  "verified_input_sha256": {
+    "phase_f_2020": "491d567aa237c19bde9863e1e9d10e27a73f112403dfe1c58fcf9f2a6f91c241",
+    "phase_f_2021": "d63a1e26c813155a18b19a49e4ea599df9ac600e6336e36fd094a86a6637f11e",
+    "best_pt": "d83073cd351815d58b276d337ad5ea7ef4ad3b1f679910e89fdb694a17e60dac",
+    "normalization_json": "897448427448d1cd3c7cf8cdb384d436d00ca268fbf906e56b39cf1c5143305d",
+    "change_regions_geojson": "f42d3f927f6c23064feb8ca03f3e9703ca9b844c65fc36f6364aa9a5de12bc64"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "assessment_date": "2026-12-03",
+  "date_range_utc": {
+    "start_inclusive": "2021-01-01T00:00:00Z",
+    "end_exclusive": "2022-01-01T00:00:00Z"
+  },
+  "catalogue": {
+    "endpoint": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+    "collection": "SENTINEL-2",
+    "product_filter": "MSIL2A_2021",
+    "cloud_cover_source": "OData product Attributes.cloudCover; tile-level metadata"
+  },
+  "worldcover_source": {
+    "product": "ESA WorldCover 2021 v200",
+    "class_10": "tree cover",
+    "crs": "EPSG:4326",
+    "pixel_spacing_degrees": 0.00008333333333333333,
+    "per_candidate_window_shape": [
+      12000,
+      12000
+    ],
+    "pixel_counts_are": "measured from the complete one-degree AOI window via remote COG range reads; no local map copy saved"
+  },
+  "candidate_regions": {
+    "Bastar": {
+      "coordinates_wgs84_wsen": [
+        82.0,
+        19.0,
+        83.0,
+        20.0
+      ],
+      "worldcover_map_tile_filename": "ESA_WorldCover_10m_2021_v200_N18E081_Map.tif",
+      "worldcover_tile_bounds_wsen": [
+        81.0,
+        18.0,
+        84.0,
+        21.0
+      ],
+      "sentinel_mgrs_tiles": [
+        "44QNG",
+        "44QNH",
+        "44QPG",
+        "44QPH",
+        "44QQG",
+        "44QQH"
+      ],
+      "catalogue_raw_records": 450,
+      "deduplicated_tile_granules": 438,
+      "duplicate_catalogue_records_removed": 12,
+      "unique_acquisition_orbit_groups": 73,
+      "acquisition_date_span": [
+        "2021-01-05",
+        "2021-12-31"
+      ],
+      "processing_baselines": [
+        "0500"
+      ],
+      "bands": {
+        "B04": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected",
+        "B03": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected",
+        "B02": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected",
+        "B08": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected"
+      },
+      "tile_cloud_cover_percent": {
+        "present_products": 438,
+        "median": 45.90,
+        "mean": 46.55,
+        "granules_at_or_below_20_percent": 176,
+        "unique_groups_with_any_intersecting_tile_at_or_below_20_percent": 36,
+        "unique_groups_with_any_intersecting_tile_at_or_below_40_percent": 41,
+        "aoi_clear_pixel_percentage": "UNVERIFIED"
+      },
+      "pixel_quality": {
+        "provider_capabilities": [
+          "SCL at 20 m",
+          "CLD at 20 m",
+          "CLP at 160 m",
+          "CLM at 160 m"
+        ],
+        "verified_for_each_exact_candidate_observation": false,
+        "full_aoi_clear_or_shadow_free_yield": "UNVERIFIED"
+      },
+      "worldcover_class_distribution": {
+        "total_pixels": 144000000,
+        "class_10_tree_cover_pixels": 41962827,
+        "class_10_tree_cover_percent": 29.1409,
+        "all_other_valid_classes_pixels": 102037173,
+        "all_other_valid_classes_percent": 70.8591,
+        "zero_or_nodata_pixels": 0
+      },
+      "potential_nonoverlapping_256px_patch_slots_upper_bound": 2116,
+      "valid_256px_patches": "UNVERIFIED",
+      "geographic_independence": {
+        "overlap_with_existing_source_or_validation": false,
+        "approx_center_to_center_distance_from_source_km": 1097.2
+      }
+    },
+    "Eastern Arunachal": {
+      "coordinates_wgs84_wsen": [
+        92.0,
+        27.0,
+        93.0,
+        28.0
+      ],
+      "worldcover_map_tile_filename": "ESA_WorldCover_10m_2021_v200_N27E090_Map.tif",
+      "worldcover_tile_bounds_wsen": [
+        90.0,
+        27.0,
+        93.0,
+        30.0
+      ],
+      "sentinel_mgrs_tiles": [
+        "46RCQ",
+        "46RCR",
+        "46RCS",
+        "46RDQ",
+        "46RDR",
+        "46RDS",
+        "46REQ",
+        "46RER",
+        "46RES"
+      ],
+      "catalogue_raw_records": 1101,
+      "deduplicated_tile_granules": 1095,
+      "duplicate_catalogue_records_removed": 6,
+      "unique_acquisition_orbit_groups": 146,
+      "acquisition_date_span": [
+        "2021-01-01",
+        "2021-12-29"
+      ],
+      "processing_baselines": [
+        "0500"
+      ],
+      "bands": {
+        "B04": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected",
+        "B03": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected",
+        "B02": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected",
+        "B08": "supported by Sentinel-2 L2A; 10 m; per-product SAFE payload not inspected"
+      },
+      "tile_cloud_cover_percent": {
+        "present_products": 1095,
+        "median": 62.78,
+        "mean": 56.58,
+        "granules_at_or_below_20_percent": 276,
+        "unique_groups_with_any_intersecting_tile_at_or_below_20_percent": 72,
+        "unique_groups_with_any_intersecting_tile_at_or_below_40_percent": 90,
+        "aoi_clear_pixel_percentage": "UNVERIFIED"
+      },
+      "pixel_quality": {
+        "provider_capabilities": [
+          "SCL at 20 m",
+          "CLD at 20 m",
+          "CLP at 160 m",
+          "CLM at 160 m"
+        ],
+        "verified_for_each_exact_candidate_observation": false,
+        "full_aoi_clear_or_shadow_free_yield": "UNVERIFIED"
+      },
+      "worldcover_class_distribution": {
+        "total_pixels": 144000000,
+        "class_10_tree_cover_pixels": 99638309,
+        "class_10_tree_cover_percent": 69.1933,
+        "all_other_valid_classes_pixels": 44361691,
+        "all_other_valid_classes_percent": 30.8067,
+        "zero_or_nodata_pixels": 0
+      },
+      "potential_nonoverlapping_256px_patch_slots_upper_bound": 2116,
+      "valid_256px_patches": "UNVERIFIED",
+      "geographic_independence": {
+        "overlap_with_existing_source_or_validation": false,
+        "approx_center_to_center_distance_from_source_km": 2439.4
+      }
+    }
+  },
+  "recommendation": {
+    "provisional_primary_candidate": "Bastar",
+    "basis": [
+      "Lower product tile-cloud median and mean metadata",
+      "Higher proportion of deduplicated tile-granules at or below the descriptive 20% tile-cloud threshold",
+      "More varied class-10 versus non-tree composition than the existing training/validation region"
+    ],
+    "caveats": [
+      "Tile cloud cover is not AOI clear-pixel coverage",
+      "The unique acquisition-group proportion with at least one tile at or below 20% is 49.3% in both candidates",
+      "Exact per-observation QA matching and complete AOI image-footprint coverage remain unverified",
+      "Do not begin imagery download or patch preparation until a metadata/statistics-only QA check confirms sufficient clear coverage"
+    ],
+    "acquisition_readiness": "NOT YET VERIFIED; proceed only to read-only Statistical API/QA verification for Bastar, then reassess"
+  }
+}

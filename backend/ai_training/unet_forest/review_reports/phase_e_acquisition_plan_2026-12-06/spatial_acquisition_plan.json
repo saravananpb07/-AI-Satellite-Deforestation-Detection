@@ -1,0 +1,27 @@
+{
+  "plan_created_utc": "2026-12-06T16:17:30Z",
+  "strategy": "B_combined_buffered_aoi",
+  "justification": "LOSS-0008 and LOSS-0526 are ~4.5 km apart; a single ~5.1 km x 5.1 km (512 x 512 at 10 m) AOI covers both targets and surrounding stable forest in one Processing API request per date, halving API calls vs. two separate clips.",
+  "candidates": [
+    {
+      "region_id": "LOSS-0008",
+      "area_ha": 1.2402,
+      "centroid": {"lat": 11.52085, "lon": 76.515349},
+      "bounds_epsg4326": [76.514583, 11.52025, 76.5165, 11.521333]
+    },
+    {
+      "region_id": "LOSS-0526",
+      "area_ha": 1.6089,
+      "centroid": {"lat": 11.481787, "lon": 76.501907},
+      "bounds_epsg4326": [76.500917, 11.4805, 76.50275, 11.483]
+    }
+  ],
+  "proposed_acquisition_geometry": {
+    "crs": "EPSG:4326",
+    "bbox": [76.478667, 11.478667, 76.521333, 11.521333],
+    "envelope_note": "Exact match to Phase B/C 512x512 study window (within 76.478E-76.522E, 11.478N-11.522N)",
+    "buffer_assumption": "Provides >= 2.3 km surrounding context around both candidates and aligns 1:1 with existing 2020/2021 Phase B/C rasters.",
+    "target_resolution_m": 10,
+    "estimated_pixel_dimensions": {"width": 512, "height": 512}
+  }
+}

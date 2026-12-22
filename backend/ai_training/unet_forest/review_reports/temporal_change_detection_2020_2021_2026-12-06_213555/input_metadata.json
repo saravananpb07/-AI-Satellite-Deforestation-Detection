@@ -1,0 +1,112 @@
+{
+  "2020": {
+    "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\sentinel2_rgbnir_2020_N11E076.tif",
+    "width": 12000,
+    "height": 12000,
+    "count": 4,
+    "crs": "EPSG:4326",
+    "res": [
+      8.333333333333333e-05,
+      8.333333333333333e-05
+    ],
+    "dtypes": [
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16"
+    ],
+    "nodata": 0.0,
+    "scales": [
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ],
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bounds_full": [
+      76.0,
+      11.0,
+      77.0,
+      12.0
+    ],
+    "window": {
+      "col_off": 5744,
+      "row_off": 5744,
+      "width": 512,
+      "height": 512
+    },
+    "window_bounds_epsg4326": [
+      76.47866666666667,
+      11.478666666666667,
+      76.52133333333333,
+      11.521333333333333
+    ],
+    "tags": {
+      "title": "ESA WorldCover Sentinel-2 median L2A (RGBNIR) composite at 10m resolution for year 2020",
+      "bands": "Band 1: B04 (Red), Band 2: B03 (Green), Band 3: B02 (Blue), Band 4: B08 (Infrared)",
+      "time_start": "2020-01-01T00:00:00Z",
+      "time_end": "2020-12-31T23:59:59Z",
+      "algorithm_version": "V1.0.0"
+    }
+  },
+  "2021": {
+    "path": "D:\\Deforestation\\backend\\ai_training\\source_data\\sentinel2_rgbnir_2021_N11E076.tif",
+    "width": 12000,
+    "height": 12000,
+    "count": 4,
+    "crs": "EPSG:4326",
+    "res": [
+      8.333333333333333e-05,
+      8.333333333333333e-05
+    ],
+    "dtypes": [
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16"
+    ],
+    "nodata": 0.0,
+    "scales": [
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ],
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bounds_full": [
+      76.0,
+      11.0,
+      77.0,
+      12.0
+    ],
+    "window": {
+      "col_off": 5744,
+      "row_off": 5744,
+      "width": 512,
+      "height": 512
+    },
+    "window_bounds_epsg4326": [
+      76.47866666666667,
+      11.478666666666667,
+      76.52133333333333,
+      11.521333333333333
+    ],
+    "tags": {
+      "title": "ESA WorldCover Sentinel-2 median L2A (RGBNIR) composite at 10m resolution for year 2021",
+      "bands": "Band 1: B04 (Red), Band 2: B03 (Green), Band 3: B02 (Blue), Band 4: B08 (Infrared)",
+      "time_start": "2021-01-01T00:00:00Z",
+      "time_end": "2021-12-31T23:59:59Z",
+      "algorithm_version": "V2.0.0"
+    }
+  }
+}

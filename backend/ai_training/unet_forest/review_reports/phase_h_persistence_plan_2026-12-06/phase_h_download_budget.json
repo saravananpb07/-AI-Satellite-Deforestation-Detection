@@ -1,0 +1,32 @@
+{
+  "phase_e_total_budget": {
+    "max_scenes": 10,
+    "max_bytes": 52428800,
+    "max_http_requests": 43
+  },
+  "phase_f_consumed": {
+    "scenes": 2,
+    "bytes": 3014715,
+    "http_requests": 5
+  },
+  "phase_h_remaining_ceiling": {
+    "max_scenes": 8,
+    "allocation_ceiling": {"2022": 3, "2025": 3, "2026": 2},
+    "max_bytes": 49414085,
+    "max_bytes_mb": 47.1249,
+    "max_http_requests": 38
+  },
+  "expected_phase_h_usage": {
+    "expected_scenes": 8,
+    "expected_bytes_per_scene": 1520000,
+    "expected_total_bytes": 12160000,
+    "expected_total_mb": 11.6,
+    "expected_http_requests": 12,
+    "request_breakdown": {"auth": 1, "odata_catalogue_search": 3, "processing_api_downloads": 8}
+  },
+  "storage": {
+    "drive": "D:\\",
+    "verified_free_gb": 206.93,
+    "sufficient_space": true
+  }
+}

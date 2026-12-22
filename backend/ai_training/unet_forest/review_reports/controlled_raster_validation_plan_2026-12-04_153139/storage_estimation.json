@@ -1,0 +1,77 @@
+{
+  "assessment_date": "2026-12-04",
+  "status": "PLANNING_ONLY_NO_DOWNLOADS",
+  "disk": {
+    "drive": "D:",
+    "filesystem": "NTFS",
+    "total_bytes": 257980100608,
+    "free_bytes": 223389102080,
+    "free_gb_decimal": 223.389,
+    "free_gib": 208.05
+  },
+  "existing_data": {
+    "source_data_directory": "D:\\Deforestation\\backend\\ai_training\\source_data",
+    "source_file_count": 5,
+    "source_total_bytes": 1588959671,
+    "source_total_gib": 1.48,
+    "existing_dataset_directory": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\dataset_v2_spatial_buffer_256px",
+    "dataset_file_total_bytes": 395835459,
+    "dataset_file_total_gib": 0.369,
+    "existing_rasters": [
+      {
+        "file": "hansen_lossyear_20N070E.tif",
+        "bytes": 19231730
+      },
+      {
+        "file": "sentinel2_rgbnir_2020_N11E076.tif",
+        "bytes": 695255101
+      },
+      {
+        "file": "sentinel2_rgbnir_2021_N11E076.tif",
+        "bytes": 712578272
+      },
+      {
+        "file": "worldcover_2020_N09E075.tif",
+        "bytes": 86304230
+      },
+      {
+        "file": "worldcover_2021_N09E075.tif",
+        "bytes": 75590338
+      }
+    ]
+  },
+  "proposed_selective_assets": {
+    "asset_count": 12,
+    "compressed_bytes_from_odata_content_length": 1012244688,
+    "compressed_gb_decimal": 1.012,
+    "compressed_gib": 0.943,
+    "by_region_bytes": {
+      "Bastar": 503932038,
+      "Eastern Arunachal": 508312650
+    },
+    "note": "OData ContentLength metadata for four 10 m JP2 bands, SCL_20m JP2, and MSK_CLDPRB_20m JP2 per region; not an observed local download size."
+  },
+  "uncompressed_estimate": {
+    "assumed_dimensions": {
+      "10m": "10980 x 10980 pixels per Sentinel-2 tile band",
+      "20m": "5490 x 5490 pixels per quality layer"
+    },
+    "assumed_types": {
+      "four_reflectance_bands": "uint16, 2 bytes per pixel",
+      "SCL_and_cloud_probability": "uint8, 1 byte per pixel"
+    },
+    "bytes_both_regions": 2049526800,
+    "gib_both_regions": 1.909,
+    "caveat": "The dimensions and data types are planning assumptions based on standard tile layout/product conventions; verify from downloaded-file metadata before allocation."
+  },
+  "working_space_plan": {
+    "minimum_free_space_to_reserve_for_validation": "6 GiB",
+    "components": [
+      "0.943 GiB for the proposed compressed source asset set",
+      "about 1.91 GiB for uncompressed source grids at assumed types",
+      "temporary aligned QA, validity masks, output rasters, and processing overhead"
+    ],
+    "recommendation": "Process one region at a time and retain original JP2 files unchanged. At the observed 208.05 GiB free, D: has ample capacity for this bounded validation.",
+    "not_included": "Any expansion to all six Bastar or nine Eastern Arunachal tile products, full SAFE archives, WorldCover products, or future model datasets."
+  }
+}

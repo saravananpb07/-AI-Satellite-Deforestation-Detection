@@ -1,0 +1,132 @@
+{
+  "2020-01-22": {
+    "distribution": {
+      "0": {
+        "label": "No data",
+        "count": 0,
+        "percent": 0.0
+      },
+      "1": {
+        "label": "Saturated or defective",
+        "count": 0,
+        "percent": 0.0
+      },
+      "2": {
+        "label": "Dark area pixels",
+        "count": 2396,
+        "percent": 0.914
+      },
+      "3": {
+        "label": "Cloud shadow",
+        "count": 0,
+        "percent": 0.0
+      },
+      "4": {
+        "label": "Vegetation",
+        "count": 238482,
+        "percent": 90.9737
+      },
+      "5": {
+        "label": "Non-vegetated",
+        "count": 21254,
+        "percent": 8.1078
+      },
+      "6": {
+        "label": "Water",
+        "count": 0,
+        "percent": 0.0
+      },
+      "7": {
+        "label": "Unclassified",
+        "count": 12,
+        "percent": 0.0046
+      },
+      "8": {
+        "label": "Medium-probability cloud",
+        "count": 0,
+        "percent": 0.0
+      },
+      "9": {
+        "label": "High-probability cloud",
+        "count": 0,
+        "percent": 0.0
+      },
+      "10": {
+        "label": "Thin cirrus",
+        "count": 0,
+        "percent": 0.0
+      },
+      "11": {
+        "label": "Snow or ice",
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "unexpected_classes": []
+  },
+  "2021-02-02": {
+    "distribution": {
+      "0": {
+        "label": "No data",
+        "count": 0,
+        "percent": 0.0
+      },
+      "1": {
+        "label": "Saturated or defective",
+        "count": 0,
+        "percent": 0.0
+      },
+      "2": {
+        "label": "Dark area pixels",
+        "count": 1240,
+        "percent": 0.473
+      },
+      "3": {
+        "label": "Cloud shadow",
+        "count": 0,
+        "percent": 0.0
+      },
+      "4": {
+        "label": "Vegetation",
+        "count": 240893,
+        "percent": 91.8934
+      },
+      "5": {
+        "label": "Non-vegetated",
+        "count": 20005,
+        "percent": 7.6313
+      },
+      "6": {
+        "label": "Water",
+        "count": 0,
+        "percent": 0.0
+      },
+      "7": {
+        "label": "Unclassified",
+        "count": 6,
+        "percent": 0.0023
+      },
+      "8": {
+        "label": "Medium-probability cloud",
+        "count": 0,
+        "percent": 0.0
+      },
+      "9": {
+        "label": "High-probability cloud",
+        "count": 0,
+        "percent": 0.0
+      },
+      "10": {
+        "label": "Thin cirrus",
+        "count": 0,
+        "percent": 0.0
+      },
+      "11": {
+        "label": "Snow or ice",
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "unexpected_classes": []
+  }
+}

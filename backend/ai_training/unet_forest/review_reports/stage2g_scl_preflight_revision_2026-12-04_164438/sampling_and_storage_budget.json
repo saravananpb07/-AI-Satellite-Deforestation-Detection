@@ -1,0 +1,167 @@
+{
+  "stage": "Stage 2G Phase B approval plan, revised",
+  "status": "No raster content accessed; fresh explicit approval required",
+  "supersedes": {
+    "previous_aggregate_request_limit": 10000,
+    "revised_aggregate_request_limit": 200,
+    "previous_plan_executed": false
+  },
+  "observation": {
+    "collection": "sentinel-2-c1-l2a",
+    "item_id": "S2B_T44QNG_20210224T050117_L2A",
+    "source_product": "S2B_MSIL2A_20210224T045759_N0500_R119_T44QNG_20230603T034756.SAFE",
+    "region_description": "Bastar, Chhattisgarh; precise AOI polygon not provided",
+    "sampling_frame": "Full footprint of the exact C1 item; not an administrative Bastar boundary",
+    "crs": "EPSG:32644"
+  },
+  "assets": {
+    "allowed_after_fresh_approval": [
+      {
+        "key": "B02",
+        "advertised_object_bytes": 209824302,
+        "max_bytes": 33554432,
+        "max_requests_per_asset": 2000
+      },
+      {
+        "key": "B03",
+        "advertised_object_bytes": 218296083,
+        "max_bytes": 33554432,
+        "max_requests_per_asset": 2000
+      },
+      {
+        "key": "B04",
+        "advertised_object_bytes": 227920396,
+        "max_bytes": 33554432,
+        "max_requests_per_asset": 2000
+      },
+      {
+        "key": "B08",
+        "advertised_object_bytes": 241505300,
+        "max_bytes": 33554432,
+        "max_requests_per_asset": 2000
+      },
+      {
+        "key": "SCL",
+        "advertised_object_bytes": 3328046,
+        "max_bytes": 1048576,
+        "max_requests_per_asset": 2000
+      }
+    ],
+    "explicitly_excluded": [
+      "CLD_20m",
+      "WorldCover and all label assets",
+      "all other observations and regions",
+      "SAFE archives"
+    ],
+    "advertised_total_bytes_for_allowed_assets": 900874127
+  },
+  "sampling": {
+    "maximum_sampled_windows": 16,
+    "strata": "4 by 4 spatial grid",
+    "image_window_pixels": [256, 256],
+    "scl_window_pixels": [128, 128],
+    "method": "Fixed-seed stratified selection over the full item footprint on the existing non-overlapping 256-pixel patch lattice",
+    "coverage_type": "Stratified sample only; not a full-observation scan",
+    "minimum_valid_fraction_reference": 0.9,
+    "scl_excluded_or_uncertain_classes": [0, 1, 2, 3, 7, 8, 9, 10, 11],
+    "scl_clear_candidate_classes": [4, 5, 6],
+    "categorical_resampling": "Nearest-neighbour only"
+  },
+  "coverage_risk": {
+    "prior_stage2d_matched_center_window_requests": {
+      "B02": 123,
+      "B03": 123,
+      "B04": 123,
+      "B08": 123,
+      "SCL": 122,
+      "total_five_asset_requests": 614,
+      "window_size": "32x32 at 10 m imagery and 16x16 at 20 m SCL"
+    },
+    "revised_aggregate_request_limit": 200,
+    "assessment": "The aggregate cap is below the prior request count for one much smaller matched window; completing even one five-asset sample and associated statistics is not guaranteed.",
+    "required_behavior": "Stop at the cap; report incomplete coverage and UNKNOWN results; do not retry or relax limits"
+  },
+  "hard_transfer_limits": {
+    "max_bytes_per_http_response": 1048576,
+    "max_requests_per_asset": 2000,
+    "max_requests_aggregate": 200,
+    "max_bytes_per_asset": {
+      "B02": 33554432,
+      "B03": 33554432,
+      "B04": 33554432,
+      "B08": 33554432,
+      "SCL": 1048576
+    },
+    "max_aggregate_bytes": 135266304,
+    "max_aggregate_human_readable": "129 MiB",
+    "request_acceptance": "Require HTTP 206, exact Content-Range, matching Content-Length, requested range no greater than 1 MiB, and expected object total",
+    "stop_conditions": [
+      "HTTP 200 or ignored Range",
+      "redirect",
+      "authentication or payment/requester-pays response",
+      "unexpected object size or Content-Range",
+      "any per-request, per-asset, aggregate-byte, aggregate-request, or window cap reached",
+      "raster decoding or alignment failure"
+    ]
+  },
+  "radiometry_compatibility_checks": {
+    "bands": [
+      {
+        "asset": "B02",
+        "previously_reported_scale": 0.0001,
+        "previously_reported_offset": -0.1,
+        "required_phase_b_action": "Verify asset metadata scale and offset; record effective DN-to-reflectance formula; compare with frozen normalization implementation."
+      },
+      {
+        "asset": "B03",
+        "previously_reported_scale": 0.0001,
+        "previously_reported_offset": -0.1,
+        "required_phase_b_action": "Verify asset metadata scale and offset; record effective DN-to-reflectance formula; compare with frozen normalization implementation."
+      },
+      {
+        "asset": "B04",
+        "previously_reported_scale": 0.0001,
+        "previously_reported_offset": -0.1,
+        "required_phase_b_action": "Verify asset metadata scale and offset; record effective DN-to-reflectance formula; compare with frozen normalization implementation."
+      },
+      {
+        "asset": "B08",
+        "previously_reported_scale": 0.0001,
+        "previously_reported_offset": -0.1,
+        "required_phase_b_action": "Verify asset metadata scale and offset; record effective DN-to-reflectance formula; compare with frozen normalization implementation."
+      }
+    ],
+    "frozen_normalization_path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\normalization.json",
+    "frozen_normalization_reflectance_scale": 0.0001,
+    "normalization_implementation": "Scales stored DNs by 0.0001 without applying a per-band offset",
+    "prior_stage2d_metadata": "All four C1 reflectance assets reported scale 0.0001 and offset -0.1",
+    "request_accounting": "Any fresh metadata/range reads count toward the 200 aggregate request limit; reuse recorded Stage 2D metadata where possible",
+    "result_status_values": ["PASS", "FAIL", "UNKNOWN"],
+    "do_not_change_normalization_or_config": true,
+    "no_reflectance_processing_or_model_input_authorized": true
+  },
+  "storage_and_memory": {
+    "persistent_raster_storage_bytes": 0,
+    "temporary_raster_files_bytes": 0,
+    "proposed_process_memory_ceiling_bytes": 67108864,
+    "method": "In-memory range reader; one window at a time; GDAL cache target 16 MiB; disable PAM and disk cache"
+  },
+  "statistics_and_limits": {
+    "may_report_if_approved": [
+      "SCL class counts and percentages in sampled windows",
+      "per-band and common-valid pixels in sampled windows",
+      "sampled candidate-window counts meeting the existing 90% valid threshold",
+      "per-band radiometry scale/offset compatibility status"
+    ],
+    "scene_wide_statistics": "Not supported by the 16-window sample",
+    "forest_non_forest_target_statistics": "UNKNOWN; matching Bastar WorldCover is explicitly excluded"
+  },
+  "preserved_restrictions": [
+    "No WorldCover or label assets",
+    "No patch creation or dataset changes",
+    "No normalization or configuration changes",
+    "No training, inference, or GPU benchmarking",
+    "No package installation",
+    "No application or credential changes"
+  ]
+}

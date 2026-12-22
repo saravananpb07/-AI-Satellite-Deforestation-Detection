@@ -1,0 +1,144 @@
+{
+  "stage": "Stage 2G Phase A preflight",
+  "status": "No raster content accessed; Phase B requires separate explicit approval",
+  "observation": {
+    "collection": "sentinel-2-c1-l2a",
+    "item_id": "S2B_T44QNG_20210224T050117_L2A",
+    "source_product": "S2B_MSIL2A_20210224T045759_N0500_R119_T44QNG_20230603T034756.SAFE",
+    "region_description": "Bastar, Chhattisgarh; precise AOI polygon not provided",
+    "sampling_frame": "Full footprint of the exact C1 item; not an administrative Bastar boundary",
+    "crs": "EPSG:32644"
+  },
+  "assets": {
+    "allowed_after_approval": [
+      {
+        "key": "B02",
+        "advertised_object_bytes": 209824302,
+        "max_bytes": 33554432,
+        "max_requests": 2000
+      },
+      {
+        "key": "B03",
+        "advertised_object_bytes": 218296083,
+        "max_bytes": 33554432,
+        "max_requests": 2000
+      },
+      {
+        "key": "B04",
+        "advertised_object_bytes": 227920396,
+        "max_bytes": 33554432,
+        "max_requests": 2000
+      },
+      {
+        "key": "B08",
+        "advertised_object_bytes": 241505300,
+        "max_bytes": 33554432,
+        "max_requests": 2000
+      },
+      {
+        "key": "SCL",
+        "advertised_object_bytes": 3328046,
+        "max_bytes": 1048576,
+        "max_requests": 2000
+      }
+    ],
+    "explicitly_excluded": [
+      "CLD_20m",
+      "all other observations and regions",
+      "SAFE archives",
+      "WorldCover and any other label asset"
+    ],
+    "advertised_total_bytes_for_allowed_assets": 900874127
+  },
+  "sampling": {
+    "method": "Stratified sample over the full item footprint using the existing non-overlapping 256-pixel patch lattice",
+    "strata": "4 by 4 spatial grid",
+    "maximum_sampled_windows": 16,
+    "image_window_pixels": [256, 256],
+    "scl_window_pixels": [128, 128],
+    "patch_lattice": {
+      "source_dimensions_pixels": [10980, 10980],
+      "full_256_pixel_windows_per_axis": 42,
+      "complete_non_overlapping_windows_in_tile": 1764,
+      "edge_pixels_not_in_complete_window": 228
+    },
+    "selection": "One fixed-seed lattice window per spatial stratum; record seed, coordinates, and actual windows",
+    "coverage_type": "Stratified sample only; not a full-observation scan",
+    "minimum_valid_fraction_reference": 0.9,
+    "minimum_valid_fraction_source": "Existing prepare_dataset.py; do not alter",
+    "scl_policy": {
+      "excluded_or_uncertain_classes": [0, 1, 2, 3, 7, 8, 9, 10, 11],
+      "clear_candidate_classes": [4, 5, 6],
+      "water_reported_separately": true,
+      "class_2_policy": "Treat as baseline-sensitive dark/ambiguous; exclude from clear eligibility",
+      "class_7_policy": "Treat as unclassified; exclude from clear eligibility",
+      "resampling": "Nearest-neighbour only if mapping categorical SCL onto the 10 m grid"
+    }
+  },
+  "hard_transfer_limits": {
+    "max_bytes_per_http_response": 1048576,
+    "max_requests_per_asset": 2000,
+    "max_requests_aggregate": 10000,
+    "max_bytes_per_asset": {
+      "B02": 33554432,
+      "B03": 33554432,
+      "B04": 33554432,
+      "B08": 33554432,
+      "SCL": 1048576
+    },
+    "max_aggregate_bytes": 135266304,
+    "max_aggregate_human_readable": "129 MiB",
+    "request_acceptance": "Require HTTP 206, exact Content-Range, matching Content-Length, requested range no greater than 1 MiB, and expected object total",
+    "stop_conditions": [
+      "HTTP 200 or ignored Range",
+      "redirect",
+      "authentication or payment/requester-pays response",
+      "unexpected object size or Content-Range",
+      "per-request, per-asset, aggregate-byte, or aggregate-request cap reached",
+      "raster decoding or alignment failure"
+    ]
+  },
+  "storage_and_memory": {
+    "persistent_raster_storage_bytes": 0,
+    "temporary_raster_files_bytes": 0,
+    "report_output_estimate_bytes": 1048576,
+    "proposed_process_memory_ceiling_bytes": 67108864,
+    "method": "In-memory range reader; one window at a time; GDAL cache target 16 MiB; disable PAM and disk cache"
+  },
+  "expected_outputs_if_phase_b_is_approved": [
+    "Measured SCL class counts and percentages for sampled windows",
+    "Per-band, SCL, and common-valid pixel percentages for sampled windows",
+    "Candidate sampled-window valid fractions and counts meeting the existing 90% threshold",
+    "Explicitly labelled stratified estimates and uncertainty; no exact scene-wide statistics",
+    "Forest/non-forest target percentages remain UNKNOWN because no Bastar WorldCover asset is included"
+  ],
+  "full_observation_assessment": {
+    "possible_in_principle_without_persisting_full_files": true,
+    "included_in_this_plan": false,
+    "reason": "A full scan would read all or most COG blocks and may approach full object transfer; it exceeds the distributed-sample budget and scope."
+  },
+  "frozen_normalization": {
+    "path": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\normalization.json",
+    "path_note": "Workspace root; not located inside dataset_v2_spatial_buffer_256px",
+    "reflectance_scale": 0.0001,
+    "nir_mean": 0.27475208745992935,
+    "nir_std": 0.046997919360242356,
+    "nir_statistics_split": "train",
+    "nir_valid_pixels": 106954580,
+    "action": "Read-only; do not recompute or modify"
+  },
+  "radiometry_compatibility_risk": {
+    "stage2d_c1_band_scale": 0.0001,
+    "stage2d_c1_band_offset": -0.1,
+    "current_normalization_implementation": "Scales stored DNs by 0.0001; does not apply a per-band offset",
+    "phase_b_impact": "None for nodata/SCL validity statistics",
+    "before_future_model_input": "Reconcile source radiometry with the frozen training pipeline; do not alter the normalization statistics"
+  },
+  "unresolved": [
+    "Precise Bastar AOI polygon not supplied",
+    "No matching Bastar WorldCover labels in the permitted asset list; target forest/non-forest statistics cannot be computed",
+    "Sixteen sampled patches cannot provide exact full-tile patch yield",
+    "Exact split-geometry nonintersection should be confirmed in a common CRS before any patch eligibility conclusion",
+    "C1 reflectance offset metadata must be reconciled with the frozen training preprocessing before later model use"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "initial_pilot_batch": {
+    "observations": 2,
+    "purpose": "Verify Copernicus DNS/auth and 10m B02/B03/B04/B08+SCL clip quality on 2020 and 2021 dry-season dates before expanding."
+  },
+  "max_limits": {
+    "max_sentinel2_observations": 10,
+    "max_products_downloaded": 10,
+    "max_bands_per_observation": 5,
+    "bands": ["B04", "B03", "B02", "B08", "SCL"],
+    "max_estimated_bytes_per_product": 5242880,
+    "expected_bytes_per_product": 2400000,
+    "max_total_download_bytes": 52428800,
+    "expected_total_download_bytes": 24000000
+  },
+  "http_request_limits": {
+    "max_auth_requests": 3,
+    "max_catalogue_search_requests": 10,
+    "max_metadata_requests": 10,
+    "max_imagery_download_requests": 20,
+    "max_total_http_requests": 43
+  },
+  "timeouts_and_retries": {
+    "connect_timeout_seconds": 15,
+    "read_timeout_seconds": 60,
+    "max_retries_per_request": 2,
+    "backoff_strategy": "exponential (2s, 6s) on 429/502/503/504; fail fast on DNS/401/403"
+  },
+  "storage": {
+    "disk_drive": "D:\\",
+    "verified_free_gb": 206.94,
+    "estimated_required_mb": 25.0,
+    "max_budget_mb": 50.0,
+    "sufficient_space": true
+  }
+}

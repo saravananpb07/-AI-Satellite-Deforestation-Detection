@@ -1,0 +1,35 @@
+{
+  "authoritative_source": "D:\\Deforestation\\backend\\ai_training\\unet_forest\\review_reports\\temporal_change_detection_2020_2021_2026-12-06_213555\\change_regions.geojson",
+  "feature_id": "LOSS-0008",
+  "geometry_type": "Polygon",
+  "crs": "EPSG:4326",
+  "vertices": 5,
+  "is_valid": true,
+  "has_holes": false,
+  "polygon_bounds_epsg4326": [
+    76.51458333333333,
+    11.520249999999999,
+    76.51650000000001,
+    11.521333333333333
+  ],
+  "polygon_area_ha_utm43n": 2.5054,
+  "reported_pixel_area_ha": 1.2402,
+  "reported_pixels": 148,
+  "raster_bounds_epsg4326": [
+    76.47866666666667,
+    11.478666666666665,
+    76.52133333333333,
+    11.521333333333333
+  ],
+  "coverage_percent": 100.0,
+  "outside_percent": 0.0,
+  "pixels_inside": 148,
+  "pixels_outside": 0,
+  "min_distance_to_raster_edges_m": {
+    "north": 2.79,
+    "south": 4619.91,
+    "east": 551.59,
+    "west": 3917.86
+  },
+  "touches_northern_boundary": false
+}

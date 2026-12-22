@@ -1,0 +1,120 @@
+{
+  "observation": {
+    "stac_item_id": "S2B_T44QNG_20210224T050117_L2A",
+    "source_product": "S2B_MSIL2A_20210224T045759_N0500_R119_T44QNG_20230603T034756.SAFE",
+    "tile": "T44QNG",
+    "crs": "EPSG:32644"
+  },
+  "status": {
+    "raster_alignment": "PASS",
+    "center_window_scl_assessment": "PASS",
+    "cld_20m_cloud_probability_interpretation": "UNKNOWN",
+    "cld_20m_equivalence_to_msk_cldprb": "UNKNOWN",
+    "scene_wide_clear_percentage": "UNKNOWN",
+    "scene_wide_patch_yield": "UNKNOWN"
+  },
+  "center_window": {
+    "status": "PASS for SCL-only sample metrics; FAIL for six-layer QA completeness",
+    "ground_footprint_m": [320, 320],
+    "imagery_10m_window": {
+      "col": 5480,
+      "row": 5480,
+      "width": 32,
+      "height": 32,
+      "pixels_per_band": 1024,
+      "valid_pixels_per_band": {
+        "B02": 1024,
+        "B03": 1024,
+        "B04": 1024,
+        "B08": 1024
+      },
+      "evidence": "Exact Stage 2D sample; each band's minimum stored value was greater than declared nodata 0."
+    },
+    "qa_20m_window": {
+      "scl_assessment_status": "PASS",
+      "cld_assessment_status": "UNKNOWN",
+      "all_six_layer_common_validity_status": "FAIL",
+      "col": 2740,
+      "row": 2740,
+      "width": 16,
+      "height": 16,
+      "sample_pixels": 256,
+      "scl_valid_pixels": 256,
+      "scl_nodata_pixels": 0,
+      "scl_class_counts": {
+        "4": 2,
+        "5": 254
+      },
+      "scl_cloud_pixels_classes_8_9_10": 0,
+      "scl_cloud_shadow_pixels_class_3": 0,
+      "scl_other_excluded_pixels": 0,
+      "scl_clear_pixels": 256,
+      "scl_clear_percentage_among_valid_scl": 100.0,
+      "scl_clear_percentage_among_all_sampled": 100.0,
+      "cld_valid_pixels": 0,
+      "cld_nodata_pixels": 256,
+      "cld_values": {
+        "0_declared_nodata": 256
+      },
+      "all_six_layer_common_valid_pixels": 0
+    },
+    "clear_result_note": "The 100% value is only the SCL-classified cloud/shadow-free fraction for this one 320 m by 320 m window. CLD_20m contributes no valid samples here; this is not a CLD-derived clear percentage, ground-truth guarantee, or scene-wide estimate."
+  },
+  "distributed_cld_sample": {
+    "status": "UNKNOWN for cloud-mask usability; sampled values and nodata counts are measured",
+    "window_count": 34,
+    "pixels_per_window": 256,
+    "sample_pixels": 8704,
+    "valid_non_nodata_pixels": 1,
+    "declared_nodata_pixels": 8703,
+    "valid_pixel_percentage_of_sample": 0.01149,
+    "stored_value_counts": {
+      "1": 1,
+      "0_declared_nodata": 8703
+    },
+    "non_nodata_window": {
+      "col": 3550,
+      "row": 256,
+      "width": 16,
+      "height": 16,
+      "valid_value": 1,
+      "nodata_pixels": 255
+    },
+    "cloud_probability_interpretation": "UNKNOWN; do not infer scale, percent, threshold, or clear/cloud status from value 1 or nodata zero."
+  },
+  "range_transfer_bytes": {
+    "status": "PASS for recorded CLD and SCL transfers; UNKNOWN for exact B02 transfer total",
+    "cld_20m": {
+      "received_bytes": 38137,
+      "range_requests": 276,
+      "all_responses_http_206_with_matching_content_range_and_length": true
+    },
+    "scl_center": {
+      "received_bytes": 37947,
+      "range_requests": 121,
+      "all_responses_http_206_with_matching_content_range_and_length": true,
+      "per_asset_cap_bytes": 1048576
+    },
+    "b02_attempt": {
+      "received_bytes": null,
+      "upper_bound_bytes": 5242880,
+      "status": "UNKNOWN",
+      "reason": "The 5 MiB guard stopped the paired-window reader, but its final byte counter was not emitted. No further B02 requests were made."
+    },
+    "known_total_excluding_b02_attempt": 76084,
+    "overall_stage2e_total": null
+  },
+  "patch_yield": {
+    "status": "UNKNOWN for scene-wide yield",
+    "complete_256x256_patches_from_sampled_windows": 0,
+    "scene_wide_estimate": "UNKNOWN",
+    "reason": "Each independently sampled window is only 32x32 pixels at 10 m; no full-scene/AOI processing or patch extraction was performed."
+  },
+  "limitations": [
+    "One Sentinel-2 observation and small windows only; no scene-wide or annual cloud assessment.",
+    "CLD_20m declares zero as nodata, but the semantic correctness of that declaration is UNKNOWN.",
+    "CLD_20m scale, offset, valid range, threshold interpretation, algorithm, and equivalence to ESA MSK_CLDPRB are UNKNOWN.",
+    "SCL clear fractions are categorical results for the center window only and are not ground-truth cloud measurements.",
+    "The B02 paired-window attempt did not retain an exact transfer counter; its results are excluded."
+  ]
+}

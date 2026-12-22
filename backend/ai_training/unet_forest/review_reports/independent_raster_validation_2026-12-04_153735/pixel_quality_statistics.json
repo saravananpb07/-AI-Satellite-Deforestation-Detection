@@ -1,0 +1,53 @@
+{
+  "assessment_date": "2026-12-04",
+  "status": "BLOCKED_BEFORE_RASTER_ACQUISITION",
+  "products": {
+    "Bastar": {
+      "product_id": "bb18b403-2035-4a26-b56d-0f99661c33a3",
+      "assets_expected": 6,
+      "assets_downloaded": 0,
+      "local_bytes": 0,
+      "total_aoi_pixels": null,
+      "common_valid_footprint_pixels": null,
+      "valid_pixels": null,
+      "cloud_shadow_excluded_pixels": null,
+      "other_invalid_pixels": null,
+      "clear_pixel_percentage": null,
+      "statistics_status": "NOT_COMPUTED_AUTHORIZATION_BLOCK"
+    },
+    "Eastern Arunachal": {
+      "product_id": "5a0f7f01-f956-429d-b83a-c78774cf22f1",
+      "assets_expected": 6,
+      "assets_downloaded": 0,
+      "local_bytes": 0,
+      "total_aoi_pixels": null,
+      "common_valid_footprint_pixels": null,
+      "valid_pixels": null,
+      "cloud_shadow_excluded_pixels": null,
+      "other_invalid_pixels": null,
+      "clear_pixel_percentage": null,
+      "statistics_status": "NOT_COMPUTED_AUTHORIZATION_BLOCK"
+    }
+  },
+  "preflight": {
+    "oauth_token_endpoint_http_status": 200,
+    "token_expiry_seconds": 1800,
+    "asset_head_statuses": {
+      "405": 12
+    },
+    "one_byte_range_get_statuses": {
+      "401": 12
+    },
+    "range_probe_bytes_read": 0,
+    "range_probe_bytes_written": 0,
+    "selective_asset_retrieval_verified": false,
+    "raw_authentication_response_saved_or_printed": false
+  },
+  "cloud_mask": {
+    "scl_classes_excluded": null,
+    "msk_cldprb_threshold": null,
+    "reason": "No raster values or metadata were read; no mask was constructed."
+  },
+  "annual_quality_claim": false,
+  "limitation": "No clear-pixel percentages or raster-derived results can be reported until the asset content endpoint authorizes selective retrieval."
+}
