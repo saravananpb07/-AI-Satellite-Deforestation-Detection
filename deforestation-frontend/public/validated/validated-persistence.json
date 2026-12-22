@@ -1,0 +1,68 @@
+{
+  "candidateId": "LOSS-0008",
+  "coordinates": {
+    "lat": 11.52085,
+    "lng": 76.515349
+  },
+  "affectedAreaHa": 1.2402,
+  "classification": "TEMPORARY / SEASONAL CHANGE",
+  "isDeforestationConfirmed": false,
+  "status": "rejected_temporary_change",
+  "persistentNonForestPixels": 0,
+  "totalCandidatePixels": 148,
+  "validObservationCount": 5,
+  "evidenceImageUrl": "/validated/loss_0008_5yr_rgb_strip.png",
+  "evaluatedAt": "2026-12-08T05:21:00.846553+00:00",
+  "timeline": [
+    {
+      "year": "2020",
+      "observationDate": "2020-01-22T05:21:11Z",
+      "forestProbability": 0.9997,
+      "forestPixels": 148,
+      "nonForestPixels": 0,
+      "ndviMean": 0.7837,
+      "sclValidPixels": 148,
+      "sclValidPct": 100.0
+    },
+    {
+      "year": "2021",
+      "observationDate": "2021-02-02T05:10:31Z",
+      "forestProbability": 0.4193,
+      "forestPixels": 40,
+      "nonForestPixels": 108,
+      "ndviMean": 0.4334,
+      "sclValidPixels": 148,
+      "sclValidPct": 100.0
+    },
+    {
+      "year": "2022",
+      "observationDate": "2022-01-06T05:22:09Z",
+      "forestProbability": 0.9492,
+      "forestPixels": 148,
+      "nonForestPixels": 0,
+      "ndviMean": 0.5549,
+      "sclValidPixels": 148,
+      "sclValidPct": 100.0
+    },
+    {
+      "year": "2025",
+      "observationDate": "2025-01-22T05:11:51Z",
+      "forestProbability": 0.9971,
+      "forestPixels": 148,
+      "nonForestPixels": 0,
+      "ndviMean": 0.7324,
+      "sclValidPixels": 148,
+      "sclValidPct": 100.0
+    },
+    {
+      "year": "2026",
+      "observationDate": "2026-01-22T05:10:19Z",
+      "forestProbability": 0.9723,
+      "forestPixels": 148,
+      "nonForestPixels": 0,
+      "ndviMean": 0.6257,
+      "sclValidPixels": 148,
+      "sclValidPct": 100.0
+    }
+  ]
+}

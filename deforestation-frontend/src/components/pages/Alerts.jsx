@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { AlertTriangle, Shield, Lock, Send, MapPin, Eye, ChevronDown, ChevronUp, CheckCircle2, X, ExternalLink } from 'lucide-react';
 import { ALERTS } from '../../data/mockData';
-import { getAlerts, verifySignature } from '../../services/api';
+import { getAlerts, verifySignature, IS_PUBLIC_DATA_MODE } from '../../services/api';
 
 export default function AlertsPage({ onViewEvidence }) {
-  const [alerts, setAlerts] = useState(ALERTS);
+  const [alerts, setAlerts] = useState(IS_PUBLIC_DATA_MODE ? [] : ALERTS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isLiveDb, setIsLiveDb] = useState(false);
@@ -57,14 +57,20 @@ export default function AlertsPage({ onViewEvidence }) {
           <p className="text-xs text-dark-400">Automatically generated, encrypted and digitally signed deforestation alerts</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className={isLiveDb ? 'badge-info' : 'badge-warning'}>{isLiveDb ? 'Live Database' : 'Demo Fallback'}</span>
-          <span className="badge-danger"><AlertTriangle className="w-3 h-3" />{alerts.length} Alerts Generated</span>
+          <span className={IS_PUBLIC_DATA_MODE ? 'badge-info' : isLiveDb ? 'badge-info' : 'badge-warning'}>
+            {IS_PUBLIC_DATA_MODE ? 'Public Genuine Mode' : isLiveDb ? 'Live Database' : 'Demo Fallback'}
+          </span>
+          <span className="badge-danger"><AlertTriangle className="w-3 h-3" />{alerts.length} {IS_PUBLIC_DATA_MODE ? 'Verified Alerts' : 'Alerts Generated'}</span>
         </div>
       </div>
 
       {loading && <div className="card text-xs text-dark-400">Loading alerts from backend...</div>}
       {error && <div className="card border-yellow-800 text-xs text-yellow-400">Backend unreachable ({error}) — showing demo fallback data.</div>}
-      {!loading && alerts.length === 0 && <div className="card text-xs text-dark-400">No alerts found.</div>}
+      {!loading && alerts.length === 0 && (
+        <div className="card text-xs text-dark-400">
+          {IS_PUBLIC_DATA_MODE ? 'Zero verified deforestation alerts. Candidate LOSS-0008 was rejected as temporary/seasonal change.' : 'No alerts found.'}
+        </div>
+      )}
 
       <div className="space-y-4">
         {alerts.map(alert => {

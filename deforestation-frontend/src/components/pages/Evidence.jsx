@@ -1,18 +1,19 @@
 import { useState, useEffect } from 'react';
 import { FileText, MapPin, Clock, Satellite, Shield, Lock, ZoomIn, X } from 'lucide-react';
 import { EVIDENCE, ALERTS } from '../../data/mockData';
-import { getAllEvidence, getAlerts, API_BASE_URL } from '../../services/api';
+import { getAllEvidence, getAlerts, API_BASE_URL, IS_PUBLIC_DATA_MODE } from '../../services/api';
 
 const resolveImageUrl = (url) => {
   if (!url || url.includes('images.unsplash.com')) return null;
+  if (url.startsWith('/validated/')) return url;
   return url.startsWith('/') ? `${API_BASE_URL}${url}` : url;
 };
 
 export default function Evidence({ initialEvidenceId = null }) {
-  const [evidenceList, setEvidenceList] = useState(EVIDENCE);
-  const [alertsList, setAlertsList] = useState(ALERTS);
+  const [evidenceList, setEvidenceList] = useState(IS_PUBLIC_DATA_MODE ? [] : EVIDENCE);
+  const [alertsList, setAlertsList] = useState(IS_PUBLIC_DATA_MODE ? [] : ALERTS);
   const [sel, setSel] = useState(
-    (initialEvidenceId && EVIDENCE.find(e => e.id === initialEvidenceId)) || EVIDENCE[0]
+    IS_PUBLIC_DATA_MODE ? null : ((initialEvidenceId && EVIDENCE.find(e => e.id === initialEvidenceId)) || EVIDENCE[0])
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -45,10 +46,11 @@ export default function Evidence({ initialEvidenceId = null }) {
   const alert = alertsList.find(a => a.evidenceId === ev?.id);
 
   const images = ev ? [
-    { label: 'Previous Satellite Image', src: resolveImageUrl(ev.previousImage), tag: 'BEFORE', date: ev.previousSceneDate, tagColor: 'bg-forest-800 text-forest-200' },
-    { label: 'Current Satellite Image', src: resolveImageUrl(ev.currentImage), tag: 'AFTER', date: ev.currentSceneDate, tagColor: 'bg-orange-800 text-orange-200' },
-    { label: 'Change Detection Map', src: resolveImageUrl(ev.changeImage), tag: 'CHANGE', date: ev.timestamp, tagColor: 'bg-red-800 text-red-200' },
-    { label: 'AI Detection Map', src: resolveImageUrl(ev.detectionMap), tag: 'AI DETECT', date: ev.timestamp, tagColor: 'bg-purple-800 text-purple-200' },
+    { label: '2020 Sentinel-2 RGB (2020-01-22)', src: resolveImageUrl(ev.previousImage), tag: 'BEFORE', date: ev.previousSceneDate, tagColor: 'bg-forest-800 text-forest-200' },
+    { label: '2021 Sentinel-2 RGB (2021-02-02)', src: resolveImageUrl(ev.currentImage), tag: 'AFTER', date: ev.currentSceneDate, tagColor: 'bg-orange-800 text-orange-200' },
+    { label: 'SCL-Filtered Temporal Change Map', src: resolveImageUrl(ev.changeImage), tag: 'CHANGE', date: ev.timestamp, tagColor: 'bg-red-800 text-red-200' },
+    { label: 'LOSS-0008 Overlay (Phase G2 Audit)', src: resolveImageUrl(ev.detectionMap), tag: 'OVERLAY', date: ev.timestamp, tagColor: 'bg-purple-800 text-purple-200' },
+    ...(ev.fiveYearStripImage ? [{ label: '5-Year Persistence RGB Strip (2020–2026)', src: resolveImageUrl(ev.fiveYearStripImage), tag: '5-YR STRIP', date: ev.timestamp, tagColor: 'bg-blue-800 text-blue-200' }] : []),
   ] : [];
 
   return (
@@ -56,9 +58,13 @@ export default function Evidence({ initialEvidenceId = null }) {
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h2 className="text-xl font-bold text-white">Evidence Package</h2>
-          <p className="text-xs text-dark-400">Automatically generated, encrypted and signed evidence for each detection event</p>
+          <p className="text-xs text-dark-400">
+            {IS_PUBLIC_DATA_MODE ? 'Genuine Phase G/G2 & Phase I Sentinel-2 analysis artifacts' : 'Automatically generated, encrypted and signed evidence for each detection event'}
+          </p>
         </div>
-        <span className={isDemoData ? 'badge-warning' : 'badge-info'}>{isDemoData ? 'Demo Fallback' : 'Live Database'}</span>
+        <span className={IS_PUBLIC_DATA_MODE ? 'badge-success' : isDemoData ? 'badge-warning' : 'badge-info'}>
+          {IS_PUBLIC_DATA_MODE ? 'Public Satellite Data' : isDemoData ? 'Demo Fallback' : 'Live Database'}
+        </span>
       </div>
 
       {loading && <div className="card text-xs text-dark-400">Loading evidence packages from backend...</div>}
@@ -67,7 +73,7 @@ export default function Evidence({ initialEvidenceId = null }) {
 
       <div className="flex gap-2 flex-wrap">
         {evidenceList.map(e => {
-          const isGenuine = e.evidenceSource === 'satellite_analysis' || e.id === 'EV-2026-001';
+          const isGenuine = e.evidenceSource === 'satellite_analysis' || e.id === 'EV-2026-001' || e.id === 'LOSS-0008';
           return (
             <button key={e.id} onClick={() => setSel(e)}
               className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all flex items-center gap-2 ${sel?.id === e.id ? 'bg-forest-950 border-forest-700 text-forest-400' : 'bg-dark-700 border-dark-600 text-dark-400 hover:border-dark-500'}`}>
@@ -91,11 +97,11 @@ export default function Evidence({ initialEvidenceId = null }) {
                   <p className="text-xs text-dark-400">Status: <span className="text-forest-400 font-semibold">Generated Automatically</span></p>
                 </div>
                 <div className="flex gap-2 flex-wrap">
-                  <span className={ev.evidenceSource === 'satellite_analysis' || ev.id === 'EV-2026-001' ? 'badge-success' : 'badge-warning'}>
-                    {ev.evidenceSource === 'satellite_analysis' || ev.id === 'EV-2026-001' ? 'Genuine Satellite (Phase G/G2)' : 'Simulated Demo'}
+                  <span className={ev.evidenceSource === 'satellite_analysis' || ev.id === 'EV-2026-001' || ev.id === 'LOSS-0008' ? 'badge-success' : 'badge-warning'}>
+                    {ev.evidenceSource === 'satellite_analysis' || ev.id === 'EV-2026-001' || ev.id === 'LOSS-0008' ? 'Genuine Satellite (Phase G/G2/I)' : 'Simulated Demo'}
                   </span>
-                  <span className="badge-info"><Lock className="w-3 h-3" />AES-256</span>
-                  <span className="badge-success"><Shield className="w-3 h-3" />Signed</span>
+                  {ev.encrypted && <span className="badge-info"><Lock className="w-3 h-3" />AES-256</span>}
+                  {ev.signed && <span className="badge-success"><Shield className="w-3 h-3" />Signed</span>}
                 </div>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -179,9 +185,9 @@ export default function Evidence({ initialEvidenceId = null }) {
             <div className="card">
               <h3 className="text-sm font-bold text-white mb-3">Security Status</h3>
               {[
-                { label: 'Encryption', value: ev.encrypted ? 'AES-256-GCM' : 'None', ok: ev.encrypted },
-                { label: 'Digital Signature', value: ev.signed ? 'RSA-4096' : 'None', ok: ev.signed },
-                { label: 'Package Status', value: ev.packageStatus.toUpperCase(), ok: true },
+                { label: 'Encryption', value: ev.encrypted ? 'AES-256-GCM' : (IS_PUBLIC_DATA_MODE ? 'N/A (Static Analysis)' : 'None'), ok: ev.encrypted || IS_PUBLIC_DATA_MODE },
+                { label: 'Digital Signature', value: ev.signed ? 'RSA-4096' : (IS_PUBLIC_DATA_MODE ? 'N/A (Static Analysis)' : 'None'), ok: ev.signed || IS_PUBLIC_DATA_MODE },
+                { label: 'Package Status', value: (ev.packageStatus || 'N/A').toUpperCase(), ok: true },
               ].map(item => (
                 <div key={item.label} className={`flex justify-between items-center p-2.5 rounded-lg mb-2 ${item.ok ? 'bg-forest-950 border border-forest-900' : 'bg-red-950 border border-red-900'}`}>
                   <span className="text-xs text-dark-300">{item.label}</span>

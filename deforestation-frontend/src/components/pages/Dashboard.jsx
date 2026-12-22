@@ -6,16 +6,26 @@ import {
 } from 'lucide-react';
 import { DASHBOARD_STATS, FOREST_AREAS, ALERTS, DEMO_STEPS } from '../../data/mockData';
 import { useDemo } from '../../hooks/useDemo';
-import { getDashboardStats, getAlerts, getForestAreas } from '../../services/api';
+import { getDashboardStats, getAlerts, getForestAreas, IS_PUBLIC_DATA_MODE } from '../../services/api';
 
 const ICON_MAP = { Satellite, Cpu, Brain, Search, TreePine, Calculator, FileStack, Lock, ShieldCheck: Shield, Send };
 
+const PUBLIC_INITIAL_STATS = {
+  monitoredAreas: 1,
+  satelliteScenesProcessed: 5,
+  deforestationDetected: 0,
+  activeAlerts: 0,
+  totalAffectedArea: 0,
+  candidateAreaHa: 1.2402,
+  averageConfidence: null,
+};
+
 export default function Dashboard({ setActivePage }) {
   const demo = useDemo();
-  const [dashboardStats, setDashboardStats] = useState(DASHBOARD_STATS);
-  const [recentAlerts, setRecentAlerts] = useState(ALERTS);
-  const [forestAreas, setForestAreas] = useState(FOREST_AREAS);
-  const [isDemoData, setIsDemoData] = useState(true);
+  const [dashboardStats, setDashboardStats] = useState(IS_PUBLIC_DATA_MODE ? PUBLIC_INITIAL_STATS : DASHBOARD_STATS);
+  const [recentAlerts, setRecentAlerts] = useState(IS_PUBLIC_DATA_MODE ? [] : ALERTS);
+  const [forestAreas, setForestAreas] = useState(IS_PUBLIC_DATA_MODE ? [] : FOREST_AREAS);
+  const [isDemoData, setIsDemoData] = useState(!IS_PUBLIC_DATA_MODE);
 
   useEffect(() => {
     let active = true;
@@ -36,12 +46,12 @@ export default function Dashboard({ setActivePage }) {
   }, []);
 
   const stats = [
-    { label: 'Monitored Forest Areas', value: dashboardStats.monitoredAreas, sub: 'Active areas', icon: TreePine, color: 'text-forest-400', bg: 'bg-forest-950', border: 'border-forest-900' },
-    { label: 'Satellite Scenes Processed', value: Number(dashboardStats.satelliteScenesProcessed || 0).toLocaleString(), sub: 'Total analyzed', icon: Satellite, color: 'text-blue-400', bg: 'bg-blue-950', border: 'border-blue-900' },
-    { label: 'Deforestation Detected', value: dashboardStats.deforestationDetected, sub: 'Total events', icon: AlertTriangle, color: 'text-red-400', bg: 'bg-red-950', border: 'border-red-900' },
-    { label: 'Active Alerts', value: String(dashboardStats.activeAlerts || 0).padStart(2, '0'), sub: 'Require attention', icon: Bell, color: 'text-yellow-400', bg: 'bg-yellow-950', border: 'border-yellow-900' },
-    { label: 'Area Affected', value: dashboardStats.totalAffectedArea + ' ha', sub: 'Total affected', icon: AreaChart, color: 'text-orange-400', bg: 'bg-orange-950', border: 'border-orange-900' },
-    { label: 'AI Confidence', value: dashboardStats.averageConfidence + '%', sub: 'Average score', icon: Cpu, color: 'text-purple-400', bg: 'bg-purple-950', border: 'border-purple-900' },
+    { label: 'Monitored Forest Areas', value: dashboardStats.monitoredAreas, sub: IS_PUBLIC_DATA_MODE ? 'Study AOI (LOSS-0008)' : 'Active areas', icon: TreePine, color: 'text-forest-400', bg: 'bg-forest-950', border: 'border-forest-900' },
+    { label: 'Satellite Scenes Processed', value: Number(dashboardStats.satelliteScenesProcessed || 0).toLocaleString(), sub: IS_PUBLIC_DATA_MODE ? '2020–2026 Sentinel-2 L2A' : 'Total analyzed', icon: Satellite, color: 'text-blue-400', bg: 'bg-blue-950', border: 'border-blue-900' },
+    { label: IS_PUBLIC_DATA_MODE ? 'Confirmed Deforestation' : 'Deforestation Detected', value: dashboardStats.deforestationDetected, sub: IS_PUBLIC_DATA_MODE ? 'LOSS-0008 rejected (seasonal)' : 'Total events', icon: AlertTriangle, color: 'text-red-400', bg: 'bg-red-950', border: 'border-red-900' },
+    { label: 'Active Alerts', value: String(dashboardStats.activeAlerts || 0).padStart(2, '0'), sub: IS_PUBLIC_DATA_MODE ? 'Zero verified alerts' : 'Require attention', icon: Bell, color: 'text-yellow-400', bg: 'bg-yellow-950', border: 'border-yellow-900' },
+    { label: 'Area Affected', value: dashboardStats.totalAffectedArea + ' ha', sub: IS_PUBLIC_DATA_MODE ? `Confirmed (${dashboardStats.candidateAreaHa || 1.2402} ha seasonal)` : 'Total affected', icon: AreaChart, color: 'text-orange-400', bg: 'bg-orange-950', border: 'border-orange-900' },
+    { label: 'AI Confidence', value: dashboardStats.averageConfidence != null ? dashboardStats.averageConfidence + '%' : 'N/A', sub: IS_PUBLIC_DATA_MODE ? 'See per-year U-Net prob.' : 'Average score', icon: Cpu, color: 'text-purple-400', bg: 'bg-purple-950', border: 'border-purple-900' },
   ];
 
   return (
@@ -53,9 +63,11 @@ export default function Dashboard({ setActivePage }) {
           <p className="text-xs text-dark-400 mt-0.5">Real-time forest monitoring and deforestation detection overview</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className={isDemoData ? 'badge-warning' : 'badge-info'}>{isDemoData ? 'Demo Fallback' : 'Live Backend'}</span>
+          <span className={IS_PUBLIC_DATA_MODE ? 'badge-success' : isDemoData ? 'badge-warning' : 'badge-info'}>
+            {IS_PUBLIC_DATA_MODE ? 'Public Satellite Data' : isDemoData ? 'Demo Fallback' : 'Live Backend'}
+          </span>
           <span className="badge-success"><div className="w-1.5 h-1.5 rounded-full bg-forest-400 pulse-dot" />System Operational</span>
-          <span className="badge-danger"><AlertTriangle className="w-3 h-3" />{dashboardStats.deforestationDetected ?? 0} Active Detections</span>
+          <span className="badge-danger"><AlertTriangle className="w-3 h-3" />{dashboardStats.deforestationDetected ?? 0} {IS_PUBLIC_DATA_MODE ? 'Confirmed Deforestation' : 'Active Detections'}</span>
         </div>
       </div>
 
@@ -93,11 +105,11 @@ export default function Dashboard({ setActivePage }) {
               )}
               <button
                 onClick={demo.runDemo}
-                disabled={demo.isRunning}
-                className={`btn-primary text-xs px-4 py-1.5 ${demo.isRunning ? 'opacity-60 cursor-not-allowed' : ''}`}
+                disabled={demo.isRunning || IS_PUBLIC_DATA_MODE}
+                className={`btn-primary text-xs px-4 py-1.5 ${demo.isRunning || IS_PUBLIC_DATA_MODE ? 'opacity-60 cursor-not-allowed' : ''}`}
               >
                 <Play className="w-3 h-3" />
-                {demo.isRunning ? 'Running...' : 'RUN DEMO'}
+                {IS_PUBLIC_DATA_MODE ? 'Demo Disabled' : demo.isRunning ? 'Running...' : 'RUN DEMO'}
               </button>
             </div>
           </div>
@@ -199,7 +211,11 @@ export default function Dashboard({ setActivePage }) {
             </button>
           </div>
           <div className="space-y-3">
-            {recentAlerts.slice(0, 4).map(alert => (
+            {recentAlerts.length === 0 ? (
+              <div className="p-3 bg-dark-700 rounded-lg border border-dark-600 text-xs text-dark-400">
+                No verified deforestation alerts.
+              </div>
+            ) : recentAlerts.slice(0, 4).map(alert => (
               <div key={alert.id} className="p-3 bg-dark-700 rounded-lg border border-dark-600 hover:border-red-900 transition-colors">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
@@ -235,7 +251,18 @@ export default function Dashboard({ setActivePage }) {
             </button>
           </div>
           <div className="space-y-2">
-            {forestAreas.map(area => (
+            {forestAreas.length === 0 && IS_PUBLIC_DATA_MODE ? (
+              <div onClick={() => setActivePage && setActivePage('detection')} className="flex items-center justify-between p-2.5 bg-dark-700 rounded-lg border border-dark-600 hover:border-dark-500 transition-colors cursor-pointer">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full flex-shrink-0 bg-yellow-400" />
+                  <div>
+                    <div className="text-xs font-semibold text-white">Study Candidate LOSS-0008 (1.2402 ha)</div>
+                    <div className="text-xs text-dark-500">Sentinel-2 L2A · 11.52085°N, 76.51535°E</div>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-yellow-400">Seasonal (Not Confirmed)</span>
+              </div>
+            ) : forestAreas.map(area => (
               <div key={area.id} className="flex items-center justify-between p-2.5 bg-dark-700 rounded-lg border border-dark-600 hover:border-dark-500 transition-colors cursor-pointer">
                 <div className="flex items-center gap-2">
                   <div className={`w-2 h-2 rounded-full flex-shrink-0 ${area.status === 'deforestation_detected' ? 'bg-red-400' : area.status === 'monitoring' ? 'bg-yellow-400' : 'bg-forest-400'}`} />

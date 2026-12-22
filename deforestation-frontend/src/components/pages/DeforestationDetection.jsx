@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { AlertTriangle, CheckCircle2, MapPin, Target, ZoomIn, ZoomOut } from 'lucide-react';
 import { DETECTIONS, FOREST_AREAS } from '../../data/mockData';
-import { getDetections, getValidatedPersistence, getForestAreas, API_BASE_URL } from '../../services/api';
+import { getDetections, getValidatedPersistence, getForestAreas, API_BASE_URL, IS_PUBLIC_DATA_MODE, resolveSatelliteLayerUrl } from '../../services/api';
 
 export default function DeforestationDetection() {
-  const [detections, setDetections] = useState(DETECTIONS);
-  const [forestAreas, setForestAreas] = useState(FOREST_AREAS);
-  const [sel, setSel] = useState(DETECTIONS[0]);
+  const [detections, setDetections] = useState(IS_PUBLIC_DATA_MODE ? [] : DETECTIONS);
+  const [forestAreas, setForestAreas] = useState(IS_PUBLIC_DATA_MODE ? [] : FOREST_AREAS);
+  const [sel, setSel] = useState(IS_PUBLIC_DATA_MODE ? null : DETECTIONS[0]);
   const [zoom, setZoom] = useState(1);
   const [validated, setValidated] = useState(null);
   const [vizLayer, setVizLayer] = useState('loss_0008_overlay');
@@ -38,7 +38,11 @@ export default function DeforestationDetection() {
           <p className="text-xs text-dark-400">CNN + YOLOv8 AI detection results and validated 5-year persistence analysis</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="badge-warning">Demo Sample Detections: {detections.length}</span>
+          {IS_PUBLIC_DATA_MODE ? (
+            <span className="badge-info">Public Genuine Data</span>
+          ) : (
+            <span className="badge-warning">Demo Sample Detections: {detections.length}</span>
+          )}
           {validated && <span className="badge-success"><CheckCircle2 className="w-3 h-3" />Phase I Validated</span>}
         </div>
       </div>
@@ -84,21 +88,66 @@ export default function DeforestationDetection() {
             ))}
           </div>
           <img
-            src={`${API_BASE_URL}${validated.evidenceImageUrl}`}
+            src={validated.evidenceImageUrl?.startsWith('/validated/') ? validated.evidenceImageUrl : `${API_BASE_URL}${validated.evidenceImageUrl}`}
             alt="LOSS-0008 5-year RGB strip (2020, 2021, 2022, 2025, 2026)"
             className="w-full max-w-2xl rounded-lg border border-dark-700"
           />
         </div>
       )}
 
-      <div className="flex gap-2 flex-wrap">
-        {detections.map(d => (
-          <button key={d.id} onClick={() => setSel(d)}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all ${sel?.id === d.id ? 'bg-red-950 border-red-700 text-red-400' : 'bg-dark-700 border-dark-600 text-dark-400 hover:border-dark-500'}`}>
-            {d.id}
-          </button>
-        ))}
-      </div>
+      {IS_PUBLIC_DATA_MODE && validated && (
+        <div className="card">
+          <div className="card-header flex-wrap gap-2">
+            <div>
+              <h3 className="text-sm font-bold text-white">Validated Sentinel-2 & U-Net Evidence Visualization</h3>
+              <p className="text-xs text-dark-400">Historical Phase I / G2 ResNet34 U-Net outputs (not live YOLOv8 detections)</p>
+            </div>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {[
+                { key: 'loss_0008_overlay', label: 'LOSS-0008 Overlay' },
+                { key: 'temporal_change', label: 'Temporal Change' },
+                { key: '2020_rgb', label: '2020 RGB' },
+                { key: '2021_rgb', label: '2021 RGB' },
+              ].map(opt => (
+                <button key={opt.key} onClick={() => setVizLayer(opt.key)}
+                  className={`px-2 py-1 rounded text-xs font-semibold border ${vizLayer === opt.key ? 'bg-forest-950 border-forest-700 text-forest-400' : 'bg-dark-700 border-dark-600 text-dark-400'}`}>
+                  {opt.label}
+                </button>
+              ))}
+              <button onClick={() => setZoom(z => Math.min(z + 0.25, 2))} className="p-1.5 bg-dark-700 rounded hover:bg-dark-600 text-dark-300">
+                <ZoomIn className="w-3.5 h-3.5" />
+              </button>
+              <button onClick={() => setZoom(z => Math.max(z - 0.25, 0.5))} className="p-1.5 bg-dark-700 rounded hover:bg-dark-600 text-dark-300">
+                <ZoomOut className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+          <div className="relative bg-dark-900 rounded-lg overflow-hidden" style={{ height: 360 }}>
+            <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left', width: (100/zoom)+'%', height: (100/zoom)+'%' }}>
+              <img
+                src={resolveSatelliteLayerUrl(vizLayer)}
+                alt={`Validated Sentinel-2 ${vizLayer}`}
+                className="w-full h-full object-contain bg-dark-900"
+                style={{ height: 360 }}
+              />
+            </div>
+            <div className="absolute bottom-2 left-2 bg-dark-900/85 px-2 py-1 rounded text-xs text-dark-300">
+              Zoom: {Math.round(zoom * 100)}% · Phase I/G2 ({validated.candidateId}: {validated.classification})
+            </div>
+          </div>
+        </div>
+      )}
+
+      {!IS_PUBLIC_DATA_MODE && (
+        <div className="flex gap-2 flex-wrap">
+          {detections.map(d => (
+            <button key={d.id} onClick={() => setSel(d)}
+              className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all ${sel?.id === d.id ? 'bg-red-950 border-red-700 text-red-400' : 'bg-dark-700 border-dark-600 text-dark-400 hover:border-dark-500'}`}>
+              {d.id}
+            </button>
+          ))}
+        </div>
+      )}
 
       {det && (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
@@ -161,7 +210,7 @@ export default function DeforestationDetection() {
                 <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left', width: (100/zoom)+'%', height: (100/zoom)+'%' }}>
                   {validated ? (
                     <img
-                      src={`${API_BASE_URL}/api/satellite/images/${vizLayer}`}
+                      src={resolveSatelliteLayerUrl(vizLayer)}
                       alt={`Validated Sentinel-2 ${vizLayer}`}
                       className="w-full h-full object-contain bg-dark-900"
                       style={{ height: 360 }}

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { TreePine, MapPin, CheckCircle2, Search, AlertTriangle, Eye } from 'lucide-react';
 import { FOREST_AREAS } from '../../data/mockData';
-import { getForestAreas } from '../../services/api';
+import { getForestAreas, IS_PUBLIC_DATA_MODE } from '../../services/api';
 
 const statusCfg = {
   normal: { label: 'Normal', color: 'text-forest-400', bg: 'bg-forest-950', border: 'border-forest-900', dot: 'bg-forest-400' },
@@ -10,15 +10,33 @@ const statusCfg = {
 };
 
 export default function ForestAreas() {
-  const [areas, setAreas] = useState(FOREST_AREAS);
+  const [areas, setAreas] = useState(IS_PUBLIC_DATA_MODE ? [] : FOREST_AREAS);
+  const [studyCandidate, setStudyCandidate] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [isDemoData, setIsDemoData] = useState(true);
+  const [isDemoData, setIsDemoData] = useState(!IS_PUBLIC_DATA_MODE);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
 
   useEffect(() => {
     let active = true;
+    if (IS_PUBLIC_DATA_MODE) {
+      fetch('/validated/validated-persistence.json')
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          if (active) setStudyCandidate(data);
+        })
+        .catch((err) => {
+          if (active) setError(err?.message || 'Failed to load validated study candidate');
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+      return () => { active = false; };
+    }
     getForestAreas()
       .then((res) => {
         if (!active) return;
@@ -32,7 +50,83 @@ export default function ForestAreas() {
       .finally(() => {
         if (active) setLoading(false);
       });
-    return () => { active = false; };
+    if (IS_PUBLIC_DATA_MODE) {
+    return (
+      <div className="space-y-5 animate-fade-in">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-white">Study Areas &amp; Candidates</h2>
+            <p className="text-xs text-dark-400">1 validated study candidate (not a monitored operational forest region)</p>
+          </div>
+          <span className="badge-success">Public Genuine Mode</span>
+        </div>
+
+        {loading && <div className="card text-xs text-dark-400">Loading validated study candidate...</div>}
+        {error && <div className="card border-red-800 text-xs text-red-400">Unable to load validated study candidate ({error}).</div>}
+
+        {studyCandidate && (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="card border-yellow-900">
+              <div className="flex items-start justify-between mb-3 gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-9 h-9 rounded-lg bg-yellow-950 border border-yellow-900 flex items-center justify-center flex-shrink-0">
+                    <TreePine className="w-4 h-4 text-yellow-400" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-dark-400 font-mono">{studyCandidate.candidateId}</div>
+                    <div className="text-sm font-bold text-white leading-tight">Validated Study Candidate</div>
+                    <div className="text-xs text-dark-400">Sentinel-2 L2A (Not Operational Region)</div>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-950 border border-yellow-900 text-yellow-400 flex-shrink-0">
+                  {studyCandidate.classification}
+                </span>
+              </div>
+
+              <div className="space-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 text-dark-400">
+                  <MapPin className="w-3 h-3 flex-shrink-0" />
+                  <span className="font-mono text-white">
+                    {studyCandidate.coordinates.lat}°N, {studyCandidate.coordinates.lng}°E
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-dark-700">
+                  <div>
+                    <span className="text-dark-500">Candidate Area</span>
+                    <div className="text-white font-semibold">{studyCandidate.affectedAreaHa} ha</div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Observation Count</span>
+                    <div className="text-blue-400 font-semibold">{studyCandidate.validObservationCount}</div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Persistent Non-Forest</span>
+                    <div className="text-forest-400 font-semibold">
+                      {studyCandidate.persistentNonForestPixels} / {studyCandidate.totalCandidatePixels} px
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Confirmed Deforestation</span>
+                    <div className="text-forest-400 font-semibold">
+                      {studyCandidate.isDeforestationConfirmed ? 'Yes' : 'No'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-dark-700 flex items-center gap-1 text-yellow-400">
+                  <AlertTriangle className="w-3 h-3 flex-shrink-0" />
+                  <span>Classification: {studyCandidate.classification}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return () => { active = false; };
   }, []);
 
   const filtered = areas.filter(a => {
@@ -40,6 +134,82 @@ export default function ForestAreas() {
     const f = filter === 'all' || a.status === filter;
     return s && f;
   });
+
+  if (IS_PUBLIC_DATA_MODE) {
+    return (
+      <div className="space-y-5 animate-fade-in">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-white">Study Areas &amp; Candidates</h2>
+            <p className="text-xs text-dark-400">1 validated study candidate (not a monitored operational forest region)</p>
+          </div>
+          <span className="badge-success">Public Genuine Mode</span>
+        </div>
+
+        {loading && <div className="card text-xs text-dark-400">Loading validated study candidate...</div>}
+        {error && <div className="card border-red-800 text-xs text-red-400">Unable to load validated study candidate ({error}).</div>}
+
+        {studyCandidate && (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="card border-yellow-900">
+              <div className="flex items-start justify-between mb-3 gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-9 h-9 rounded-lg bg-yellow-950 border border-yellow-900 flex items-center justify-center flex-shrink-0">
+                    <TreePine className="w-4 h-4 text-yellow-400" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-dark-400 font-mono">{studyCandidate.candidateId}</div>
+                    <div className="text-sm font-bold text-white leading-tight">Validated Study Candidate</div>
+                    <div className="text-xs text-dark-400">Sentinel-2 L2A (Not Operational Region)</div>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-950 border border-yellow-900 text-yellow-400 flex-shrink-0">
+                  {studyCandidate.classification}
+                </span>
+              </div>
+
+              <div className="space-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 text-dark-400">
+                  <MapPin className="w-3 h-3 flex-shrink-0" />
+                  <span className="font-mono text-white">
+                    {studyCandidate.coordinates.lat}°N, {studyCandidate.coordinates.lng}°E
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-dark-700">
+                  <div>
+                    <span className="text-dark-500">Candidate Area</span>
+                    <div className="text-white font-semibold">{studyCandidate.affectedAreaHa} ha</div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Observation Count</span>
+                    <div className="text-blue-400 font-semibold">{studyCandidate.validObservationCount}</div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Persistent Non-Forest</span>
+                    <div className="text-forest-400 font-semibold">
+                      {studyCandidate.persistentNonForestPixels} / {studyCandidate.totalCandidatePixels} px
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Confirmed Deforestation</span>
+                    <div className="text-forest-400 font-semibold">
+                      {studyCandidate.isDeforestationConfirmed ? 'Yes' : 'No'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-dark-700 flex items-center gap-1 text-yellow-400">
+                  <AlertTriangle className="w-3 h-3 flex-shrink-0" />
+                  <span>Classification: {studyCandidate.classification}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5 animate-fade-in">
@@ -72,7 +242,83 @@ export default function ForestAreas() {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {filtered.map(area => {
           const cfg = statusCfg[area.status] || statusCfg.normal;
-          return (
+          if (IS_PUBLIC_DATA_MODE) {
+    return (
+      <div className="space-y-5 animate-fade-in">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-white">Study Areas &amp; Candidates</h2>
+            <p className="text-xs text-dark-400">1 validated study candidate (not a monitored operational forest region)</p>
+          </div>
+          <span className="badge-success">Public Genuine Mode</span>
+        </div>
+
+        {loading && <div className="card text-xs text-dark-400">Loading validated study candidate...</div>}
+        {error && <div className="card border-red-800 text-xs text-red-400">Unable to load validated study candidate ({error}).</div>}
+
+        {studyCandidate && (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="card border-yellow-900">
+              <div className="flex items-start justify-between mb-3 gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-9 h-9 rounded-lg bg-yellow-950 border border-yellow-900 flex items-center justify-center flex-shrink-0">
+                    <TreePine className="w-4 h-4 text-yellow-400" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-dark-400 font-mono">{studyCandidate.candidateId}</div>
+                    <div className="text-sm font-bold text-white leading-tight">Validated Study Candidate</div>
+                    <div className="text-xs text-dark-400">Sentinel-2 L2A (Not Operational Region)</div>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-950 border border-yellow-900 text-yellow-400 flex-shrink-0">
+                  {studyCandidate.classification}
+                </span>
+              </div>
+
+              <div className="space-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 text-dark-400">
+                  <MapPin className="w-3 h-3 flex-shrink-0" />
+                  <span className="font-mono text-white">
+                    {studyCandidate.coordinates.lat}°N, {studyCandidate.coordinates.lng}°E
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-dark-700">
+                  <div>
+                    <span className="text-dark-500">Candidate Area</span>
+                    <div className="text-white font-semibold">{studyCandidate.affectedAreaHa} ha</div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Observation Count</span>
+                    <div className="text-blue-400 font-semibold">{studyCandidate.validObservationCount}</div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Persistent Non-Forest</span>
+                    <div className="text-forest-400 font-semibold">
+                      {studyCandidate.persistentNonForestPixels} / {studyCandidate.totalCandidatePixels} px
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-dark-500">Confirmed Deforestation</span>
+                    <div className="text-forest-400 font-semibold">
+                      {studyCandidate.isDeforestationConfirmed ? 'Yes' : 'No'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-dark-700 flex items-center gap-1 text-yellow-400">
+                  <AlertTriangle className="w-3 h-3 flex-shrink-0" />
+                  <span>Classification: {studyCandidate.classification}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
             <div key={area.id} className={`card ${cfg.border} hover:shadow-lg transition-all cursor-pointer group`}>
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-2">

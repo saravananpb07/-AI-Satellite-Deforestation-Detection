@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Shield, Lock, CheckCircle2, AlertTriangle, Key, Fingerprint, Send, Clock, User } from 'lucide-react';
 import { ALERTS } from '../../data/mockData';
-import { getAlerts, verifySignature, sendAlert } from '../../services/api';
+import { getAlerts, verifySignature, sendAlert, IS_PUBLIC_DATA_MODE } from '../../services/api';
 
 export default function SecurityVerification() {
-  const [alerts, setAlerts] = useState(ALERTS);
-  const [selAlert, setSelAlert] = useState(ALERTS[0]);
+  const [alerts, setAlerts] = useState(IS_PUBLIC_DATA_MODE ? [] : ALERTS);
+  const [selAlert, setSelAlert] = useState(IS_PUBLIC_DATA_MODE ? null : ALERTS[0]);
   const [isLiveDb, setIsLiveDb] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [result, setResult] = useState(null);
@@ -15,6 +15,7 @@ export default function SecurityVerification() {
   const [sendError, setSendError] = useState(null);
 
   useEffect(() => {
+    if (IS_PUBLIC_DATA_MODE) return;
     let active = true;
     getAlerts().then((res) => {
       if (!active) return;
@@ -23,7 +24,70 @@ export default function SecurityVerification() {
       setSelAlert(list[0] || null);
       setIsLiveDb(Boolean(res?.isDatabase && !res?.isDemo));
     });
-    return () => { active = false; };
+    if (IS_PUBLIC_DATA_MODE) {
+    return (
+      <div className="space-y-5 animate-fade-in">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-white">Security Architecture</h2>
+            <p className="text-xs text-dark-400">AES-256-GCM encryption and RSA-4096 digital signature design</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="badge-info">Public Static Mode</span>
+            <span className="badge-warning">Live Verification Unavailable</span>
+          </div>
+        </div>
+
+        <div className="card border-yellow-800/70 bg-yellow-950/20 text-xs text-yellow-300">
+          Live backend cryptographic verification and alert delivery are not available in public static mode. No live alerts or signature verification results are active here.
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Lock className="w-4 h-4 text-blue-400" />
+              <h3 className="text-sm font-bold text-white">AES-256-GCM Evidence Encryption</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              When connected to the FastAPI backend, generated evidence payloads (detection coordinates, ratios, timestamps, and imagery references) are encrypted with AES-256-GCM using a 96-bit nonce and authenticated ciphertext before storage.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Fingerprint className="w-4 h-4 text-forest-400" />
+              <h3 className="text-sm font-bold text-white">RSA-4096 Digital Signatures</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              A SHA-256 digest of each evidence payload is signed with an RSA-4096 private key (PKCS#1 v1.5 + SHA-256) so downstream verifiers can validate origin authenticity using the corresponding public key.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Shield className="w-4 h-4 text-forest-400" />
+              <h3 className="text-sm font-bold text-white">Evidence Integrity &amp; Tamper Detection</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              During backend verification, the stored RSA-4096 signature is checked against the evidence SHA-256 hash. Any modification to the hash or signature fails verification and flags potential tampering.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Key className="w-4 h-4 text-purple-400" />
+              <h3 className="text-sm font-bold text-white">Role in Prototype</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              Protects alert evidence packages between AI detection and authority notification in local/backend deployments. Static public mode hosts only verified historical LOSS-0008 imagery and omits simulated alerts and key operations.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return () => { active = false; };
   }, []);
 
   const alert = selAlert;
@@ -61,6 +125,69 @@ export default function SecurityVerification() {
       setSending(false);
     }
   };
+
+  if (IS_PUBLIC_DATA_MODE) {
+    return (
+      <div className="space-y-5 animate-fade-in">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-white">Security Architecture</h2>
+            <p className="text-xs text-dark-400">AES-256-GCM encryption and RSA-4096 digital signature design</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="badge-info">Public Static Mode</span>
+            <span className="badge-warning">Live Verification Unavailable</span>
+          </div>
+        </div>
+
+        <div className="card border-yellow-800/70 bg-yellow-950/20 text-xs text-yellow-300">
+          Live backend cryptographic verification and alert delivery are not available in public static mode. No live alerts or signature verification results are active here.
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Lock className="w-4 h-4 text-blue-400" />
+              <h3 className="text-sm font-bold text-white">AES-256-GCM Evidence Encryption</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              When connected to the FastAPI backend, generated evidence payloads (detection coordinates, ratios, timestamps, and imagery references) are encrypted with AES-256-GCM using a 96-bit nonce and authenticated ciphertext before storage.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Fingerprint className="w-4 h-4 text-forest-400" />
+              <h3 className="text-sm font-bold text-white">RSA-4096 Digital Signatures</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              A SHA-256 digest of each evidence payload is signed with an RSA-4096 private key (PKCS#1 v1.5 + SHA-256) so downstream verifiers can validate origin authenticity using the corresponding public key.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Shield className="w-4 h-4 text-forest-400" />
+              <h3 className="text-sm font-bold text-white">Evidence Integrity &amp; Tamper Detection</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              During backend verification, the stored RSA-4096 signature is checked against the evidence SHA-256 hash. Any modification to the hash or signature fails verification and flags potential tampering.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Key className="w-4 h-4 text-purple-400" />
+              <h3 className="text-sm font-bold text-white">Role in Prototype</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              Protects alert evidence packages between AI detection and authority notification in local/backend deployments. Static public mode hosts only verified historical LOSS-0008 imagery and omits simulated alerts and key operations.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5 animate-fade-in">
@@ -195,7 +322,70 @@ export default function SecurityVerification() {
                   { label: 'Timestamp', value: new Date(alert.sentAt).toLocaleString('en-IN'), icon: Clock },
                 ].map(item => {
                   const Icon = item.icon;
-                  return (
+                  if (IS_PUBLIC_DATA_MODE) {
+    return (
+      <div className="space-y-5 animate-fade-in">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-white">Security Architecture</h2>
+            <p className="text-xs text-dark-400">AES-256-GCM encryption and RSA-4096 digital signature design</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="badge-info">Public Static Mode</span>
+            <span className="badge-warning">Live Verification Unavailable</span>
+          </div>
+        </div>
+
+        <div className="card border-yellow-800/70 bg-yellow-950/20 text-xs text-yellow-300">
+          Live backend cryptographic verification and alert delivery are not available in public static mode. No live alerts or signature verification results are active here.
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Lock className="w-4 h-4 text-blue-400" />
+              <h3 className="text-sm font-bold text-white">AES-256-GCM Evidence Encryption</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              When connected to the FastAPI backend, generated evidence payloads (detection coordinates, ratios, timestamps, and imagery references) are encrypted with AES-256-GCM using a 96-bit nonce and authenticated ciphertext before storage.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Fingerprint className="w-4 h-4 text-forest-400" />
+              <h3 className="text-sm font-bold text-white">RSA-4096 Digital Signatures</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              A SHA-256 digest of each evidence payload is signed with an RSA-4096 private key (PKCS#1 v1.5 + SHA-256) so downstream verifiers can validate origin authenticity using the corresponding public key.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Shield className="w-4 h-4 text-forest-400" />
+              <h3 className="text-sm font-bold text-white">Evidence Integrity &amp; Tamper Detection</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              During backend verification, the stored RSA-4096 signature is checked against the evidence SHA-256 hash. Any modification to the hash or signature fails verification and flags potential tampering.
+            </p>
+          </div>
+
+          <div className="card">
+            <div className="flex items-center gap-2 mb-2">
+              <Key className="w-4 h-4 text-purple-400" />
+              <h3 className="text-sm font-bold text-white">Role in Prototype</h3>
+            </div>
+            <p className="text-xs text-dark-300 leading-relaxed">
+              Protects alert evidence packages between AI detection and authority notification in local/backend deployments. Static public mode hosts only verified historical LOSS-0008 imagery and omits simulated alerts and key operations.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
                     <div key={item.label} className="flex items-start gap-2">
                       <Icon className={`w-4 h-4 mt-0.5 flex-shrink-0 ${item.color || 'text-dark-400'}`} />
                       <div>
